@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "contrasted_annotate"
+description: |
+  Assign CATH S95 superfamilies to protein domains. Embeds each domain sequence with
+  ProstT5, adds Foldseek 3Di from the domain PDB, projects the 2048-d AA∥3Di embedding
+  with the ContrasTED head and searches the CATH S95 reference index (1-NN).
+  Pinned to contrasTED v1.0.0 (commit 7b0514826).
+keywords:
+  - cath
+  - protein structure
+  - embedding
+  - homology
+tools:
+  - contrasted:
+      description: Contrastive learning of protein sequence and structure embeddings for CATH superfamily annotation
+      homepage: https://github.com/dmmiller597/contrasted
+      documentation: https://github.com/dmmiller597/contrasted
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'predicted_set1', chunk_id:0 ]`
+    - md5_file:
+        type: file
+        description: Tab-separated md5 table with domain file name in column 1 and sequence in column 4
+        pattern: "*.tsv"
+        ontologies:
+          - edam: http://edamontology.org/format_3475
+    - pdbs:
+        type: file
+        description: Domain PDB files listed in md5_file (used for Foldseek 3Di)
+        pattern: "*.pdb"
+  - model_path:
+      type: file
+      description: ContrasTED projection head (aa3di_s20_seed40_head.pt), sha256 in registry.json
+      pattern: "*.pt"
+  - index:
+      type: file
+      description: "Reference index. Production: cath_s95_index.pt (CATH v4.4 S95). Tests: small index from the test domains"
+      pattern: "*.pt"
+output:
+  annotations:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'predicted_set1', chunk_id:0 ]`
+      - annotations/${prefix}_annotations.tsv:
+          type: file
+          description: contrasTED annotations for each domain in the chunk (query_id, predicted_annotation, distance)
+          pattern: "*_annotations.tsv"
+          ontologies:
+            - edam: http://edamontology.org/format_3475
+  versions_contrasted:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - contrasted:
+          type: string
+          description: The name of the tool
+      - git -C /opt/contrasted rev-parse --short HEAD:
+          type: eval
+          description: The git commit of the contrasTED checkout in the container
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - contrasted:
+          type: string
+          description: The name of the tool
+      - git -C /opt/contrasted rev-parse --short HEAD:
+          type: eval
+          description: The git commit of the contrasTED checkout in the container
+authors:
+  - "@NSEdmunds"
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"
