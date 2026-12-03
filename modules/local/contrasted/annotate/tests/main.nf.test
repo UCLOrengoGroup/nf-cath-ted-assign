@@ -1,0 +1,58 @@
+nextflow_process {
+
+    name "Test Process CONTRASTED_ANNOTATE"
+    script "../main.nf"
+    process "CONTRASTED_ANNOTATE"
+
+    tag "modules"
+    tag "modules_local"
+    tag "contrasted"
+    tag "contrasted/annotate"
+
+    // Stub test only: the module needs the ProstT5 weights (~11 GB), which are too large for
+    // the test-data repository or a CI runner. The stub still checks the container (versions).
+    //
+    // The module's commands were run by hand on these fixtures with contrasTED 7b05148: each of
+    // the four domains is assigned its own superfamily at distance 0 (the queries are also in
+    // the test index).
+    // Fixtures under homcheck/ in the test-data repository:
+    //   contrasted_test_md5.tsv      md5 table in the all_md5.tsv layout (column 1 domain file, column 4 sequence)
+    //   contrasted_pdbs/*.pdb        the four domain PDBs listed in the md5 table (3Di via Foldseek)
+    //   aa3di_s20_seed40_head.pt     ContrasTED head, sha256 d30189163f60744f28e56e495c77d6955c4ff84928e10a4ad2583a3f675e9eb3
+    //   contrasted_test_index.pt     small reference index built from the same four domains (not the S95 index)
+
+    test("homcheck fixtures - annotations - stub") {
+
+        options "-stub"
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = [
+                    [ id:'test', chunk_id:0 ],
+                    file(params.pipelines_testdata_base_path + 'homcheck/contrasted_test_md5.tsv', checkIfExists: true),
+                    [
+                        file(params.pipelines_testdata_base_path + 'homcheck/contrasted_pdbs/1nl0L01.pdb', checkIfExists: true),
+                        file(params.pipelines_testdata_base_path + 'homcheck/contrasted_pdbs/2wteA02.pdb', checkIfExists: true),
+                        file(params.pipelines_testdata_base_path + 'homcheck/contrasted_pdbs/4ar9A03.pdb', checkIfExists: true),
+                        file(params.pipelines_testdata_base_path + 'homcheck/contrasted_pdbs/6egeD01.pdb', checkIfExists: true)
+                    ]
+                ]
+                input[1] = []
+                input[2] = file(params.pipelines_testdata_base_path + 'homcheck/aa3di_s20_seed40_head.pt', checkIfExists: true)
+                input[3] = file(params.pipelines_testdata_base_path + 'homcheck/contrasted_test_index.pt', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

@@ -1,0 +1,45 @@
+{
+    "homcheck fixtures - annotations - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "chunk_id": 0
+                        },
+                        "test_annotations.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "CONTRASTED_ANNOTATE",
+                        "contrasted",
+                        "7b05148"
+                    ]
+                ],
+                "annotations": [
+                    [
+                        {
+                            "id": "test",
+                            "chunk_id": 0
+                        },
+                        "test_annotations.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_contrasted": [
+                    [
+                        "CONTRASTED_ANNOTATE",
+                        "contrasted",
+                        "7b05148"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-01T14:45:57.64732",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}
