@@ -13,6 +13,7 @@ Initial release of nf-core/cathtedassign, created with the [nf-core](https://nf-
 - [#13](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/13) - Length-aware second chunking for segmentation (`--heavy_chunk_size`), with the residue count of each chunk's longest structure (`max_residues`) in `meta`; ruff and pytest checks for the `bin/` scripts
 - [#31](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/31) - `CONTRASTED_ANNOTATE` module: CATH superfamily assignment with contrasTED v1.0.0 (ProstT5 AA and Foldseek 3Di embeddings), with its Dockerfile and a stub test
 - [#37](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/37) - Real-data and stub nf-tests and `meta.yml` for `FOLDSEEK_PROCESSRESULTS`; pytest for `bin/format_fs_output.py`
+- [#41](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/41) - Metro maps of the pipeline (main steps and all modules), drawn with nf-metro
 
 ### `Fixed`
 
