@@ -1,0 +1,94 @@
+%%metro title: nf-cath-ted-assign
+%% Render with nf-metro 3.3.0 (https://github.com/seqeralabs/nf-metro): nf-metro render docs/images/cathtedassign_metro_map.mmd
+%%metro output: cathtedassign_metro_map_light.svg | mode=light
+%%metro output: cathtedassign_metro_map_dark.svg | mode=dark
+%%metro file: zip_in | ZIP | Structures
+%%metro file: results_out | TSV | Final results
+%%metro file: report_out | HTML | MultiQC
+%%metro line: predicted | Predicted structures (e.g. AlphaFold DB) | #2db572
+%%metro line: experimental | Experimental structures (PDB) | #0570b0
+%%metro legend: bl
+%%metro grid: input_prep | 0,0
+%%metro grid: segmentation | 1,0
+%%metro grid: chopping | 2,0
+%%metro grid: quality | 3,0
+%%metro grid: results | 4,0
+%%metro grid: homology | 3,1
+%%metro grid: taxonomy | 1,1
+
+graph LR
+    subgraph input_prep [Input preparation]
+        zip_in[ ]
+        chunk[List & chunk]
+        renumber[Renumber]
+        filter[Filter chains]
+
+        zip_in -->|predicted,experimental| chunk
+        chunk -->|experimental| renumber
+        renumber -->|experimental| filter
+        chunk -->|predicted| filter
+    end
+
+    subgraph taxonomy [Taxonomy]
+        uniprot[UniProt taxonomy]
+    end
+
+    subgraph segmentation [Domain segmentation]
+        chainsaw[Chainsaw]
+        merizo[Merizo]
+        unidoc[UniDoc]
+        consensus[Consensus]
+
+        merizo -->|predicted,experimental| unidoc
+        chainsaw -->|predicted,experimental| consensus
+        unidoc -->|predicted,experimental| consensus
+    end
+
+    subgraph chopping [Domain chopping]
+        chop[Chop domains]
+        md5[Sequence MD5]
+
+        chop -->|predicted,experimental| md5
+    end
+
+    subgraph quality [Domain quality]
+        stride[STRIDE]
+        globularity[Globularity]
+        domqual[Domain quality]
+        plddt[pLDDT]
+    end
+
+    subgraph homology [CATH homology]
+        foldseek[Foldseek]
+        contrasted[contrasTED (optional)]
+    end
+
+    subgraph results [Results]
+        assembly[Final assembly]
+        results_out[ ]
+        multiqc[MultiQC]
+        report_out[ ]
+
+        assembly -->|predicted,experimental| results_out
+        assembly -->|predicted,experimental| multiqc
+        multiqc -->|predicted,experimental| report_out
+    end
+
+    %% Inter-section edges
+    filter -->|predicted| uniprot
+    filter -->|predicted,experimental| chainsaw
+    filter -->|predicted,experimental| merizo
+    consensus -->|predicted,experimental| chop
+    md5 -->|predicted,experimental| stride
+    md5 -->|predicted,experimental| globularity
+    md5 -->|predicted,experimental| domqual
+    md5 -->|predicted,experimental| plddt
+    md5 -->|predicted,experimental| foldseek
+    md5 -->|predicted,experimental| contrasted
+    stride -->|predicted,experimental| assembly
+    globularity -->|predicted,experimental| assembly
+    domqual -->|predicted,experimental| assembly
+    plddt -->|predicted,experimental| assembly
+    foldseek -->|predicted,experimental| assembly
+    contrasted -->|predicted,experimental| assembly
+    uniprot -->|predicted| assembly
