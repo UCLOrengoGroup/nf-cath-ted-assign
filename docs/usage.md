@@ -35,13 +35,9 @@ An [example samplesheet](../assets/samplesheet.csv) has been provided with the p
 
 ## contrasTED
 
-contrasTED assigns a CATH superfamily to each chopped domain. It is skipped by default until its projection head and CATH S95 index are published. To run it, supply both files:
+contrasTED assigns a CATH superfamily to each chopped domain. It is skipped by default for now. To run it, add `--skip_contrasted false`.
 
-```bash
---skip_contrasted false \
---contrasted_head /path/to/aa3di_s20_seed40_head.pt \
---contrasted_index /path/to/cath_s95_index.pt
-```
+Its projection head and CATH S95 index are downloaded from the contrasTED release [`model-assets-v1`](https://github.com/dmmiller597/contrasted/releases/tag/model-assets-v1). To use local copies instead, give `--contrasted_head /path/to/aa3di_s20_seed40_head.pt` and `--contrasted_index /path/to/cath_s95_index.pt`.
 
 contrasTED also needs the ProstT5 model (about 11 GB). By default it is downloaded from Hugging Face at a pinned revision on each new run. To download it once and reuse it, give the local folder with `--prostt5_model`:
 
