@@ -17,6 +17,7 @@ workflow FINAL_ASSEMBLY {
     ch_domain_quality
     ch_uniprot
     ch_foldseek
+    ch_contrasted // channel: [ val(meta), path(tsv) ], contrasTED annotations per chunk (empty when skipped)
 
     main:
 
@@ -164,14 +165,29 @@ workflow FINAL_ASSEMBLY {
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_foldseek_collected }
 
-    // MODULE: Collect results from some modules (globularity, pLDDT, domain quality, uniprot, foldseek)
+    // contrasTED is optional: pass an empty input when it was skipped
+    ch_contrasted
+        .map { _meta, contrasted -> contrasted }
+        .collectFile(
+            name: 'collected_contrasted.tsv',
+            sort: { f -> f.name },
+            skip: 1,
+            keepHeader: true,
+            storeDir: "${params.outdir}/contrasted"
+        )
+        .map { file -> tuple( [id:'all'], file ) }
+        .ifEmpty( [ [id:'all'], [] ] )
+        .set { ch_contrasted_collected }
+
+    // MODULE: Collect results from some modules (globularity, pLDDT, domain quality, uniprot, foldseek, contrasTED)
     COLLECTRESULTSFINAL (
         TRANSFORMCONSENSUS.out.tsv,
         ch_globularity_collected,
         ch_plddt_collected,
         ch_domain_quality_collected,
         ch_uniprot_collected,
-        ch_foldseek_collected
+        ch_foldseek_collected,
+        ch_contrasted_collected
     )
 
 }

@@ -34,13 +34,15 @@ Structures from each input ZIP archive are processed in chunks of `--chunk_size`
 
 ### contrasTED
 
-Only produced when contrasTED is run (see [usage](usage.md#contrasted)). One file per segmentation chunk.
+Only produced when contrasTED is run (see [usage](usage.md#contrasted)). The final results table then gains `contrasted_annotation` (CATH superfamily) and `contrasted_distance`, joined on the domain ID.
 
 <details markdown="1">
 <summary>Output files</summary>
 
 - `contrasted/annotations/`
-  - `<file_id>_<chunk>_annotations.tsv`: the nearest CATH S95 domain's superfamily for each chopped domain, with columns `query_id` (domain), `predicted_annotation` (CATH superfamily) and `distance`.
+  - `<file_id>_<chunk>_annotations.tsv`: one file per segmentation chunk. The nearest CATH S95 domain's superfamily for each chopped domain, with columns `query_id` (domain), `predicted_annotation` (CATH superfamily) and `distance`.
+- `contrasted/`
+  - `collected_contrasted.tsv`: the chunk files combined, as used for the final results.
 
 </details>
 

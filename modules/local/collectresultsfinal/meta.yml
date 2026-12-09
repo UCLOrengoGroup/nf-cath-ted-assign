@@ -1,77 +1,165 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
 name: "collectresultsfinal"
-description: write your description here
+description: |
+  Combine the transformed consensus domains with globularity, pLDDT, domain quality,
+  UniProt taxonomy, Foldseek CATH hits and (optionally) contrasTED assignments into
+  the final per-domain results table, and compute the Q-score
 keywords:
-  - sort
-  - example
-  - genomics
+  - cath
+  - protein domains
+  - results
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
-  - "collectresultsfinal":
-      description: ""
-      homepage: ""
-      documentation: ""
-      tool_dev_url: ""
-      doi: ""
-      licence: null
-      identifier: null
-
+  - combine_results_final.py:
+      description: |
+        Script from the domain-annotation-pipeline that joins the per-domain outputs
+        and computes the Q-score
+      homepage: https://github.com/UCLOrengoGroup/domain-annotation-pipeline
+      documentation: https://github.com/UCLOrengoGroup/domain-annotation-pipeline
+      tool_dev_url: https://github.com/UCLOrengoGroup/domain-annotation-pipeline/blob/dev/docker/script/combine_results_final.py
+      licence:
+        - "GPL-3.0"
+      identifier: ""
 input:
-  ### TODO nf-core: Add a description of all of the variables used as input
   - - meta:
         type: map
-        description: |
-          Groovy Map containing sample information
-          e.g. `[ id:'sample1' ]`
-    - bam:
+        description: Groovy Map, e.g. `[ id:'all' ]`
+    - consensus:
         type: file
-        description: Sorted BAM/CRAM/SAM file
-        pattern: "*.{bam,cram,sam}"
+        description: Transformed consensus domains (TRANSFORMCONSENSUS)
+        pattern: "*.tsv"
         ontologies:
-          - edam: "http://edamontology.org/format_2572" # BAM
-          - edam: "http://edamontology.org/format_2573" # CRAM
-          - edam: "http://edamontology.org/format_3462" # SAM
-
+          - edam: http://edamontology.org/format_3475
+  - - meta2:
+        type: map
+        description: Groovy Map, e.g. `[ id:'all' ]`
+    - globularity:
+        type: file
+        description: Collected globularity results
+        pattern: "*.tsv"
+        ontologies:
+          - edam: http://edamontology.org/format_3475
+  - - meta3:
+        type: map
+        description: Groovy Map, e.g. `[ id:'all' ]`
+    - plddt:
+        type: file
+        description: Collected average pLDDT per domain, with md5 (no header)
+        pattern: "*.tsv"
+        ontologies:
+          - edam: http://edamontology.org/format_3475
+  - - meta4:
+        type: map
+        description: Groovy Map, e.g. `[ id:'all' ]`
+    - domain_quality:
+        type: file
+        description: Collected domain quality results
+        pattern: "*.csv"
+        ontologies:
+          - edam: http://edamontology.org/format_3752
+  - - meta5:
+        type: map
+        description: Groovy Map, e.g. `[ id:'all' ]`
+    - taxonomy:
+        type: file
+        description: Collected UniProt taxonomy
+        pattern: "*.tsv"
+        ontologies:
+          - edam: http://edamontology.org/format_3475
+  - - meta6:
+        type: map
+        description: Groovy Map, e.g. `[ id:'all' ]`
+    - foldseek:
+        type: file
+        description: Collected best Foldseek CATH hit per domain (FOLDSEEK_PROCESSRESULTS)
+        pattern: "*.tsv"
+        ontologies:
+          - edam: http://edamontology.org/format_3475
+  - - meta7:
+        type: map
+        description: Groovy Map, e.g. `[ id:'all' ]`
+    - contrasted:
+        type: file
+        description: |
+          Optional. Collected contrasTED assignments (query_id, predicted_annotation, distance, ...).
+          Pass `[]` when contrasTED is skipped
+        pattern: "*.tsv"
+        ontologies:
+          - edam: http://edamontology.org/format_3475
 output:
-  ### TODO nf-core: Add a description of all of the variables used as output
-  bam:
+  tsv:
     - - meta:
           type: map
-          description: |
-            Groovy Map containing sample information
-            e.g. `[ id:'sample1' ]`
-      - "*.bam":
+          description: Groovy Map, e.g. `[ id:'all' ]`
+      - "*_final_results.tsv":
           type: file
-          description: Sorted BAM/CRAM/SAM file
-          pattern: "*.{bam,cram,sam}"
+          description: |
+            Final results, one row per domain. With contrasTED, adds contrasted_annotation,
+            contrasted_distance and any further contrasTED columns (prefixed contrasted_)
+          pattern: "*_final_results.tsv"
           ontologies:
-            - edam: "http://edamontology.org/format_2572" # BAM
-            - edam: "http://edamontology.org/format_2573" # CRAM
-            - edam: "http://edamontology.org/format_3462" # SAM
-  versions_collectresultsfinal:
-    - - "${task.process}":
+            - edam: http://edamontology.org/format_3475
+  versions_python:
+    - - ${task.process}:
           type: string
           description: The name of the process
-      - "collectresultsfinal":
+      - python:
           type: string
           description: The name of the tool
-      - "collectresultsfinal --version":
+      - 'python3 --version | sed "s/Python //"':
           type: eval
           description: The expression to obtain the version of the tool
-
+  versions_pandas:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - pandas:
+          type: string
+          description: The name of the tool
+      - 'python3 -c "import pandas; print(pandas.__version__)"':
+          type: eval
+          description: The expression to obtain the version of the tool
+  versions_numpy:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - numpy:
+          type: string
+          description: The name of the tool
+      - 'python3 -c "import numpy; print(numpy.__version__)"':
+          type: eval
+          description: The expression to obtain the version of the tool
 topics:
   versions:
     - - ${task.process}:
           type: string
           description: The name of the process
-      - collectresultsfinal:
+      - python:
           type: string
           description: The name of the tool
-      - collectresultsfinal --version:
+      - 'python3 --version | sed "s/Python //"':
+          type: eval
+          description: The expression to obtain the version of the tool
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - pandas:
+          type: string
+          description: The name of the tool
+      - 'python3 -c "import pandas; print(pandas.__version__)"':
+          type: eval
+          description: The expression to obtain the version of the tool
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - numpy:
+          type: string
+          description: The name of the tool
+      - 'python3 -c "import numpy; print(numpy.__version__)"':
           type: eval
           description: The expression to obtain the version of the tool
 authors:
   - "@FernandoDuarteF"
+  - "@chriswyatt1"
 maintainers:
   - "@FernandoDuarteF"
+  - "@chriswyatt1"
