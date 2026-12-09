@@ -14,6 +14,7 @@ Initial release of nf-core/cathtedassign, created with the [nf-core](https://nf-
 - [#31](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/31) - `CONTRASTED_ANNOTATE` module: CATH superfamily assignment with contrasTED v1.0.0 (ProstT5 AA and Foldseek 3Di embeddings), with its Dockerfile and a stub test
 - [#37](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/37) - Real-data and stub nf-tests and `meta.yml` for `FOLDSEEK_PROCESSRESULTS`; pytest for `bin/format_fs_output.py`
 - [#40](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/40) - Run contrasTED on the chopped domains (`CONTRASTED` subworkflow), skipped by default (`--skip_contrasted`); `--contrasted_head`, `--contrasted_index` and `--prostt5_model`
+- [#48](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/48) - contrasTED columns in the final results (`contrasted_annotation`, `contrasted_distance`)
 
 ### `Fixed`
 
