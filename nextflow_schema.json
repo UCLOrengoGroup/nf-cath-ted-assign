@@ -282,7 +282,7 @@
                 "skip_contrasted": {
                     "type": "boolean",
                     "default": true,
-                    "description": "Skip contrasTED (default true until the contrasTED head and CATH S95 index are published).",
+                    "description": "Skip contrasTED (default true until it has been checked on real data).",
                     "fa_icon": "fas fa-fast-forward"
                 },
                 "prostt5_model": {
@@ -297,7 +297,8 @@
                     "format": "file-path",
                     "exists": true,
                     "pattern": "^\\S+\\.pt$",
-                    "description": "contrasTED projection head (aa3di_s20_seed40_head.pt). Required unless --skip_contrasted.",
+                    "default": "https://github.com/dmmiller597/contrasted/releases/download/model-assets-v1/aa3di_s20_seed40_head.pt",
+                    "description": "contrasTED projection head (aa3di_s20_seed40_head.pt). Default: contrasTED release model-assets-v1.",
                     "fa_icon": "fas fa-file"
                 },
                 "contrasted_index": {
@@ -305,7 +306,8 @@
                     "format": "file-path",
                     "exists": true,
                     "pattern": "^\\S+\\.pt$",
-                    "description": "contrasTED CATH reference index (cath_s95_index.pt). Required unless --skip_contrasted.",
+                    "default": "https://github.com/dmmiller597/contrasted/releases/download/model-assets-v1/cath_s95_index.pt",
+                    "description": "contrasTED CATH S95 reference index (cath_s95_index.pt). Default: contrasTED release model-assets-v1.",
                     "fa_icon": "fas fa-file"
                 }
             }
