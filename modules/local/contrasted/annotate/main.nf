@@ -1,14 +1,15 @@
 process CONTRASTED_ANNOTATE {
     tag "${meta.id}"
-    label 'process_single'
+    // Loading ProstT5 (pytorch_model.bin, 11 GB) needs more memory than process_single
+    label 'process_medium'
 
     container "quay.io/ecoflowucl/contrasted:1.0.0-7b05148"
 
     input:
-    tuple val(meta), path(md5_file), path(pdbs)  // md5 table (column 1 file name, column 4 sequence) and the chunk's domain PDBs
-    path prostt5                                 // ProstT5 model folder (Rostlab/ProstT5 from Hugging Face), loaded locally
-    path model_path                              // ContrasTED projection head, aa3di_s20_seed40_head.pt (sha256 in registry.json)
-    path index                                   // CATH S95 reference index, cath_s95_index.pt (sha256 in registry.json)
+    tuple val(meta), path(md5_file), path(pdb_tar)  // md5 table (column 1 file name, column 4 sequence) and the chunk's chopped domain PDBs (tar.gz)
+    path(prostt5, stageAs: 'prostt5/*')             // ProstT5 model files (Rostlab/ProstT5 from Hugging Face), loaded locally
+    path model_path                                 // ContrasTED projection head, aa3di_s20_seed40_head.pt (sha256 in registry.json)
+    path index                                      // CATH S95 reference index, cath_s95_index.pt (sha256 in registry.json)
 
     output:
     tuple val(meta), path("annotations/${prefix}_annotations.tsv"), emit: annotations
@@ -36,17 +37,17 @@ process CONTRASTED_ANNOTATE {
     contrasted-embed \\
         input=${prefix}.fasta \\
         output_dir=${prefix}_aa \\
-        model_name=\$PWD/${prostt5} \\
+        model_name=\$PWD/prostt5 \\
         local_files_only=true
 
-    # 3Di from the PDBs with Foldseek (on PATH in the container), concatenated to AA∥3Di (2048-d)
+    # 3Di from the domain PDBs with Foldseek (on PATH in the container), concatenated to AA∥3Di (2048-d)
     mkdir -p ${prefix}_pdbs
-    cp -L ${pdbs} ${prefix}_pdbs/
+    tar -xzf ${pdb_tar} -C ${prefix}_pdbs
     contrasted-build-concat-store \\
         --aa-store ${prefix}_aa \\
         --pdb-dir ${prefix}_pdbs \\
         --output-dir ${prefix}_aa3di \\
-        --model-name \$PWD/${prostt5}
+        --model-name \$PWD/prostt5
 
     contrasted-annotate \\
         input=${prefix}.fasta \\

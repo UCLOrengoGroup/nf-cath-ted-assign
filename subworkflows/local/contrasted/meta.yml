@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "contrasted"
+description: |
+  Assign a CATH superfamily to each chopped domain with contrasTED: pair each
+  segmentation chunk's md5 table with its chopped domain PDBs and run
+  CONTRASTED_ANNOTATE (ProstT5 and Foldseek 3Di embeddings, 1-NN search of a
+  CATH reference index).
+keywords:
+  - cath
+  - homology
+  - protein structure
+  - embedding
+components:
+  - contrasted/annotate
+input:
+  - ch_chopped_pdbs:
+      type: file
+      description: |
+        Chopped domain PDBs per segmentation chunk
+        Structure: [ val(meta), path(tar.gz) ]
+      pattern: "*.tar.gz"
+  - ch_domain_md5:
+      type: file
+      description: |
+        md5 table per segmentation chunk (pdb_file, chain, md5, sequence)
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*.tsv"
+  - ch_prostt5:
+      type: file
+      description: |
+        ProstT5 model files (Rostlab/ProstT5: config, weights and tokenizer files)
+        Structure: [ path(file), ... ]
+  - ch_head:
+      type: file
+      description: contrasTED projection head (aa3di_s20_seed40_head.pt)
+      pattern: "*.pt"
+  - ch_index:
+      type: file
+      description: contrasTED CATH reference index (cath_s95_index.pt)
+      pattern: "*.pt"
+output:
+  - annotations:
+      type: file
+      description: |
+        contrasTED assignment for each domain in the chunk (query_id, predicted_annotation, distance)
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*_annotations.tsv"
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

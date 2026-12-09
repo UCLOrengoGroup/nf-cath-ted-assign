@@ -4,7 +4,9 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  # TODO nf-core: List required Conda package(s).
-  #               Software MUST be pinned to channel (i.e. "bioconda"), version (i.e. "1.10").
-  #               For Conda, the build (i.e. "h9402c20_2") must be EXCLUDED to support installation on different operating systems.
-  - "YOUR-TOOL-HERE"
+  - bioconda::cath-af-cli=0.1.1
+  - conda-forge::python=3.10
+  - conda-forge::biopython=1.88
+  - conda-forge::numpy=2.2.6
+  - conda-forge::pydantic=2.11.10
+  - conda-forge::dos2unix

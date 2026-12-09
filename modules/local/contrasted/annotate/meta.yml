@@ -30,13 +30,15 @@ input:
         pattern: "*.tsv"
         ontologies:
           - edam: http://edamontology.org/format_3475
-    - pdbs:
+    - pdb_tar:
         type: file
-        description: Domain PDB files listed in md5_file (used for Foldseek 3Di)
-        pattern: "*.pdb"
+        description: Archive of the domain PDB files listed in md5_file (used for Foldseek 3Di)
+        pattern: "*.tar.gz"
+        ontologies:
+          - edam: http://edamontology.org/format_3989
   - prostt5:
-      type: directory
-      description: "ProstT5 model folder (Rostlab/ProstT5 from Hugging Face: config, weights and tokenizer files), loaded without network access"
+      type: file
+      description: "ProstT5 model files (Rostlab/ProstT5 from Hugging Face: config, weights and tokenizer files), staged into prostt5/ and loaded without network access"
   - model_path:
       type: file
       description: ContrasTED projection head (aa3di_s20_seed40_head.pt), sha256 in registry.json

@@ -9,6 +9,7 @@ include { TED_SEGMENTATION       } from '../subworkflows/local/ted_segmentation/
 include { POST_TED_PROCESSING    } from '../subworkflows/local/post_ted_processing/main.nf'
 include { STRUCTURE_ANALYSIS     } from '../subworkflows/local/structure_analysis/main.nf'
 include { FOLDSEEK               } from '../subworkflows/local/foldseek/main.nf'
+include { CONTRASTED             } from '../subworkflows/local/contrasted/main.nf'
 include { FINAL_ASSEMBLY          } from '../subworkflows/local/final_assembly/main.nf'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
@@ -34,6 +35,10 @@ workflow CATHTEDASSIGN {
     foldseek_db
     foldseek_lookup
     foldseek_chunks_per_batch
+    skip_contrasted
+    prostt5_model
+    contrasted_head
+    contrasted_index
     multiqc_config
     multiqc_logo
     multiqc_methods_description
@@ -94,6 +99,28 @@ workflow CATHTEDASSIGN {
         PREPARE_INPUT.out.lookup_table,
         foldseek_chunks_per_batch
     )
+
+    //
+    // SUBWORKFLOW CONTRASTED: Assign CATH superfamilies to the chopped domains with contrasTED
+    //
+    // A value given on the command line arrives as a string ("false"), so convert it
+    if (!skip_contrasted.toString().toBoolean()) {
+        if (!contrasted_head || !contrasted_index) {
+            error("contrasTED needs --contrasted_head and --contrasted_index, or run with --skip_contrasted")
+        }
+
+        // ProstT5 model files, from a local folder or a base URL (default: Hugging Face at a pinned revision)
+        def prostt5_files = [ 'config.json', 'pytorch_model.bin', 'spiece.model', 'tokenizer_config.json', 'special_tokens_map.json', 'added_tokens.json' ]
+            .collect { name -> file("${prostt5_model}/${name}", checkIfExists: true) }
+
+        CONTRASTED (
+            POST_TED_PROCESSING.out.chopped_pdb,
+            POST_TED_PROCESSING.out.domain_md5,
+            channel.value(prostt5_files),
+            channel.value(file(contrasted_head, checkIfExists: true)),
+            channel.value(file(contrasted_index, checkIfExists: true))
+        )
+    }
 
     //
     // SUBWORKFLOW FINAL_ASSEMBLY: Assemble final output files and generate summary reports

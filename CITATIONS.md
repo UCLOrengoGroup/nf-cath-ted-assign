@@ -10,6 +10,14 @@
 
 ## Pipeline tools
 
+- [contrasTED](https://github.com/dmmiller597/contrasted)
+
+> Miller D. contrasTED: contrastive learning of protein sequence and structure embeddings for CATH superfamily annotation. https://github.com/dmmiller597/contrasted
+
+- [Foldseek](https://doi.org/10.1038/s41587-023-01773-0)
+
+> van Kempen M, Kim SS, Tumescheit C, Mirdita M, Lee J, Gilchrist CLM, Söding J, Steinegger M. Fast and accurate protein structure search with Foldseek. Nat Biotechnol. 2024;42(2):243-246. doi: 10.1038/s41587-023-01773-0.
+
 - [Gemmi](https://doi.org/10.21105/joss.04200)
 
 > Wojdyr M. GEMMI: A library for structural biology. Journal of Open Source Software. 2022;7(73):4200. doi: 10.21105/joss.04200.
@@ -17,6 +25,10 @@
 - [MultiQC](https://pubmed.ncbi.nlm.nih.gov/27312411/)
 
 > Ewels P, Magnusson M, Lundin S, Käller M. MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics. 2016 Oct 1;32(19):3047-8. doi: 10.1093/bioinformatics/btw354. Epub 2016 Jun 16. PubMed PMID: 27312411; PubMed Central PMCID: PMC5039924.
+
+- [ProstT5](https://doi.org/10.1093/nargab/lqae150)
+
+> Heinzinger M, Weissenow K, Sanchez JG, Henkel A, Mirdita M, Steinegger M, Rost B. Bilingual language model for protein sequence and structure. NAR Genom Bioinform. 2024;6(4):lqae150. doi: 10.1093/nargab/lqae150.
 
 ## Data resources
 

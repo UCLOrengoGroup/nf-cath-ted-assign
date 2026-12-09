@@ -11,6 +11,7 @@ The directories listed below will be created in the results directory after the 
 The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes data using the following steps:
 
 - [Input preparation](#input-preparation) - Validate input structures, renumber experimental structures and fetch UniProt taxonomy
+- [contrasTED](#contrasted) - Assign a CATH superfamily to each chopped domain (when run without `--skip_contrasted`)
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -28,6 +29,18 @@ Structures from each input ZIP archive are processed in chunks of `--chunk_size`
   - `*.renumber_errors.tsv`: structures that could not be renumbered, with the reason (for example, more than one protein chain).
 - `prepare_input/uniprot/` (predicted structures only)
   - `*.uniprot_data.tsv`: UniProt proteome and taxonomy information for each accession, retrieved from the UniProt REST API.
+
+</details>
+
+### contrasTED
+
+Only produced when contrasTED is run (see [usage](usage.md#contrasted)). One file per segmentation chunk.
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `contrasted/annotations/`
+  - `<file_id>_<chunk>_annotations.tsv`: the nearest CATH S95 domain's superfamily for each chopped domain, with columns `query_id` (domain), `predicted_annotation` (CATH superfamily) and `distance`.
 
 </details>
 

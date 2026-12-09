@@ -1,0 +1,47 @@
+nextflow_workflow {
+
+    name "Test Subworkflow CONTRASTED"
+    script "../main.nf"
+    workflow "CONTRASTED"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "contrasted"
+    tag "contrasted/annotate"
+
+    // Stub test only: contrasTED needs the ProstT5 weights (~11 GB). See the CONTRASTED_ANNOTATE
+    // module test for the fixtures. Checks that each chunk's md5 table is paired with its PDBs.
+    test("homcheck fixtures - one chunk - stub") {
+
+        options "-stub"
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            workflow {
+                """
+                input[0] = channel.of([
+                    [ id:'test', chunk_id:0 ],
+                    file(params.pipelines_testdata_base_path + 'homcheck/chopped_domains.tar.gz', checkIfExists: true)
+                ])
+                input[1] = channel.of([
+                    [ id:'test', chunk_id:0 ],
+                    file(params.pipelines_testdata_base_path + 'homcheck/contrasted_test_md5.tsv', checkIfExists: true)
+                ])
+                input[2] = []
+                input[3] = file(params.pipelines_testdata_base_path + 'homcheck/aa3di_s20_seed40_head.pt', checkIfExists: true)
+                input[4] = file(params.pipelines_testdata_base_path + 'homcheck/contrasted_test_index.pt', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.out.annotations.size() == 1 },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+}

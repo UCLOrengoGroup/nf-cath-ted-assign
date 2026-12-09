@@ -33,6 +33,22 @@ Each structure must be a single model with a single protein chain. Structures th
 
 An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
 
+## contrasTED
+
+contrasTED assigns a CATH superfamily to each chopped domain. It is skipped by default until its projection head and CATH S95 index are published. To run it, supply both files:
+
+```bash
+--skip_contrasted false \
+--contrasted_head /path/to/aa3di_s20_seed40_head.pt \
+--contrasted_index /path/to/cath_s95_index.pt
+```
+
+contrasTED also needs the ProstT5 model (about 11 GB). By default it is downloaded from Hugging Face at a pinned revision on each new run. To download it once and reuse it, give the local folder with `--prostt5_model`:
+
+```bash
+hf download Rostlab/ProstT5 --revision d7d097d5bf9a993ab8f68488b4681d6ca70db9e5 --local-dir /path/to/ProstT5
+```
+
 ## Running the pipeline
 
 The typical command for running the pipeline is as follows:

@@ -3,7 +3,9 @@ process DOMAINMD5 {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "ghcr.io/uclorengogroup/domain-annotation-pipeline-cath-af-cli:${params.container_tag_name}"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b9/b90d7f733a0490f6df2b0af537a091f3dfb9b3e350fb18ea5ea47991a03cd53c/data'
+        : 'community.wave.seqera.io/library/cath-af-cli_python_biopython_numpy_pruned:62cc82e8c702d323'}"
 
     input:
     tuple val(meta), path(pdb_tar)

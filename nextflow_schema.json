@@ -272,6 +272,43 @@
                     "fa_icon": "fas fa-expand-alt"
                 }
             }
+        },
+        "contrasted_options": {
+            "title": "contrasTED options",
+            "type": "object",
+            "fa_icon": "fas fa-project-diagram",
+            "description": "Assign CATH superfamilies to the chopped domains with contrasTED (ProstT5 and Foldseek 3Di embeddings).",
+            "properties": {
+                "skip_contrasted": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Skip contrasTED (default true until the contrasTED head and CATH S95 index are published).",
+                    "fa_icon": "fas fa-fast-forward"
+                },
+                "prostt5_model": {
+                    "type": "string",
+                    "default": "https://huggingface.co/Rostlab/ProstT5/resolve/d7d097d5bf9a993ab8f68488b4681d6ca70db9e5",
+                    "description": "Folder or base URL containing the ProstT5 model files (Rostlab/ProstT5).",
+                    "help_text": "The model is about 11 GB. The default downloads it from Hugging Face at a pinned revision on each new run; on a cluster, download it once and give the local folder.",
+                    "fa_icon": "fas fa-brain"
+                },
+                "contrasted_head": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.pt$",
+                    "description": "contrasTED projection head (aa3di_s20_seed40_head.pt). Required unless --skip_contrasted.",
+                    "fa_icon": "fas fa-file"
+                },
+                "contrasted_index": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.pt$",
+                    "description": "contrasTED CATH reference index (cath_s95_index.pt). Required unless --skip_contrasted.",
+                    "fa_icon": "fas fa-file"
+                }
+            }
         }
     },
     "allOf": [
@@ -289,6 +326,9 @@
         },
         {
             "$ref": "#/$defs/input_processing_options"
+        },
+        {
+            "$ref": "#/$defs/contrasted_options"
         }
     ]
 }
