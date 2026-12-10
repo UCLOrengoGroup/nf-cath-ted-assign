@@ -7,7 +7,8 @@
                         "id": "experimental_set1",
                         "structure_type": "experimental",
                         "chunk_id": 0,
-                        "max_residues": 76
+                        "max_residues": 76,
+                        "src_chunk_id": 0
                     },
                     [
                         "1UBQ"
@@ -19,7 +20,8 @@
                         "id": "predicted_set1",
                         "structure_type": "predicted",
                         "chunk_id": 0,
-                        "max_residues": 50
+                        "max_residues": 50,
+                        "src_chunk_id": null
                     },
                     [
                         "A0A009DYA3",
@@ -32,7 +34,8 @@
                         "id": "predicted_set1",
                         "structure_type": "predicted",
                         "chunk_id": 1,
-                        "max_residues": 340
+                        "max_residues": 340,
+                        "src_chunk_id": null
                     },
                     [
                         "A0A003"
@@ -44,7 +47,8 @@
                         "id": "predicted_set2",
                         "structure_type": "predicted",
                         "chunk_id": 0,
-                        "max_residues": 394
+                        "max_residues": 394,
+                        "src_chunk_id": null
                     },
                     [
                         "A0A000",
@@ -108,7 +112,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-10-20T15:25:46.942154",
+        "timestamp": "2026-12-09T16:37:06.496924",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
@@ -122,7 +126,8 @@
                         "id": "experimental_set1",
                         "structure_type": "experimental",
                         "chunk_id": 0,
-                        "max_residues": 76
+                        "max_residues": 76,
+                        "src_chunk_id": 0
                     },
                     [
                         "1UBQ"
@@ -134,7 +139,8 @@
                         "id": "predicted_set2",
                         "structure_type": "predicted",
                         "chunk_id": 0,
-                        "max_residues": 394
+                        "max_residues": 394,
+                        "src_chunk_id": null
                     },
                     [
                         "A0A000"
@@ -143,7 +149,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-10-20T15:26:15.440127",
+        "timestamp": "2026-12-09T16:37:37.662752",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

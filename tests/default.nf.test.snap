@@ -49,10 +49,20 @@
                 "MEASUREGLOBULARITY": {
                     "cath-alphaflow": "0.1.1"
                 },
+                "NO_PLDDT": {
+                    "gawk": "5.3.1"
+                },
                 "PLDDT": {
                     "python": "3.10.22"
                 },
                 "RENUMBERPDB": {
+                    "gemmi": "0.7.5",
+                    "python": "3.13.16"
+                },
+                "RESTOREFINALRESULTS": {
+                    "python": "3.13.16"
+                },
+                "RESTOREPDBNUMBERING": {
                     "gemmi": "0.7.5",
                     "python": "3.13.16"
                 },
@@ -77,6 +87,8 @@
                 "chopped_pdbs/predicted_set1_0_chopped_pdbs.tar.gz",
                 "chopped_pdbs/predicted_set1_1_chopped_pdbs.tar.gz",
                 "chopped_pdbs/predicted_set2_0_chopped_pdbs.tar.gz",
+                "chopped_pdbs_restored",
+                "chopped_pdbs_restored/experimental_set1_0_restored_chopped_pdbs.tar.gz",
                 "collectresults",
                 "collectresults/all_domain_assignments.tsv",
                 "collectresultsfinal",
@@ -135,6 +147,8 @@
                 "prepare_input/uniprot/predicted_set1_0.uniprot_data.tsv",
                 "prepare_input/uniprot/predicted_set1_1.uniprot_data.tsv",
                 "prepare_input/uniprot/predicted_set2_0.uniprot_data.tsv",
+                "restorefinalresults",
+                "restorefinalresults/all.restored_final_results.tsv",
                 "stride",
                 "stride/collected_stride.tsv",
                 "structure_analysis",
@@ -148,13 +162,13 @@
                 "structure_analysis/globularity/predicted_set1_0_domain_globularity.tsv",
                 "structure_analysis/globularity/predicted_set1_1_domain_globularity.tsv",
                 "structure_analysis/globularity/predicted_set2_0_domain_globularity.tsv",
+                "structure_analysis/no_plddt_with_md5",
+                "structure_analysis/no_plddt_with_md5/experimental_set1_0.tsv",
                 "structure_analysis/plddt",
-                "structure_analysis/plddt/experimental_set1_0_domain_avg_plddt.tsv",
                 "structure_analysis/plddt/predicted_set1_0_domain_avg_plddt.tsv",
                 "structure_analysis/plddt/predicted_set1_1_domain_avg_plddt.tsv",
                 "structure_analysis/plddt/predicted_set2_0_domain_avg_plddt.tsv",
                 "structure_analysis/plddt_with_md5",
-                "structure_analysis/plddt_with_md5/experimental_set1_0.tsv",
                 "structure_analysis/plddt_with_md5/predicted_set1_0.tsv",
                 "structure_analysis/plddt_with_md5/predicted_set1_1.tsv",
                 "structure_analysis/plddt_with_md5/predicted_set2_0.tsv",
@@ -213,8 +227,9 @@
                 "predicted_set1_0_chopped_pdbs.tar.gz:md5,a92fd7aeee50fefa2eff32ca45821d79",
                 "predicted_set1_1_chopped_pdbs.tar.gz:md5,6c59d6b5051aeb5493d08edcafa8be81",
                 "predicted_set2_0_chopped_pdbs.tar.gz:md5,fdaf6faf69be25021c664f4bcbf9b5d5",
+                "experimental_set1_0_restored_chopped_pdbs.tar.gz:md5,abe8a62a27e7c01c7b1c27218cb4af12",
                 "all_domain_assignments.tsv:md5,244b9c00837dce98ec0291a00c86c03a",
-                "all_final_results.tsv:md5,51a3ffe315610acd5d1e78dbb35544de",
+                "all_final_results.tsv:md5,ac20166e9d7d7204849704a833cf05b4",
                 "collected_consensus.tsv:md5,f3f77b86a8c478f61f30b34339491bb0",
                 "collected_domain_quality.csv:md5,983a00859bf03051bc4f0228c5315c58",
                 "collected_foldseek.tsv:md5,a4d2ea6a6ade377a79dccadbcf6c247a",
@@ -230,12 +245,13 @@
                 "predicted_set2_0_output.tsv:md5,15779f8180f7c0087eba6c0286d70d05",
                 "collected_merizo.tsv:md5,1a49e36c3aaa2c5558d4b131635d19ba",
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f",
-                "collected_plddt_with_md5.tsv:md5,6019b48e0b4acde6e4ef7597287e9d9d",
+                "collected_plddt_with_md5.tsv:md5,7c05471e312bca1a5fc617226fab73c0",
                 "experimental_set1_0.filter_metadata.tsv:md5,5bdbf53d812a21efe890e739f8145bab",
                 "predicted_set1_0.filter_metadata.tsv:md5,db3dbe5bac78e005f72bd9e99cc20e59",
                 "predicted_set1_1.filter_metadata.tsv:md5,e04a5210f3c1ad38e2a234fe06f816fb",
                 "predicted_set2_0.filter_metadata.tsv:md5,bd7953d0a4a5661ab7846ba2d10992fb",
                 "experimental_set1_0.renumber_errors.tsv:md5,33b80ecec90caab9c91cdd73bd6fa44a",
+                "all.restored_final_results.tsv:md5,ac20166e9d7d7204849704a833cf05b4",
                 "collected_stride.tsv:md5,86e2929931dc4e3f42f7f1e92ff502a9",
                 "experimental_set1_0_domain_quality.csv:md5,8ba048c67d8a4836edc7822c534383e0",
                 "predicted_set1_0_domain_quality.csv:md5,b5cacd62cb687c8b82fdbf903974b3bd",
@@ -245,11 +261,10 @@
                 "predicted_set1_0_domain_globularity.tsv:md5,ab17887827c392ba778e6cd2423faf1f",
                 "predicted_set1_1_domain_globularity.tsv:md5,edaa87718d46677dfb14ad01f2cb4668",
                 "predicted_set2_0_domain_globularity.tsv:md5,136fb2c97086435deec458afbe961f5b",
-                "experimental_set1_0_domain_avg_plddt.tsv:md5,724f3b6a6f7274bb08d40861bd635b1d",
+                "experimental_set1_0.tsv:md5,f1f0fe95099fe13205c6335942ace710",
                 "predicted_set1_0_domain_avg_plddt.tsv:md5,c81a601b3f52ff6042fba3d271cbabdf",
                 "predicted_set1_1_domain_avg_plddt.tsv:md5,213cb580cffd318937ea8864ab04ab99",
                 "predicted_set2_0_domain_avg_plddt.tsv:md5,6ad42ff38ba487b664c0fcdf6e1f0e67",
-                "experimental_set1_0.tsv:md5,f02bc4bfc0daa41d547640d2ac00c8df",
                 "predicted_set1_0.tsv:md5,a0a33fd4cdd369031ba0ab02ff4aede9",
                 "predicted_set1_1.tsv:md5,0b0b408e81c02d30123c8cf350cab4f2",
                 "predicted_set2_0.tsv:md5,db886419268608e6df4268f5ccbc39c7",
@@ -282,7 +297,7 @@
                 "collected_uniprot.tsv:md5,dae96ec87d31b11c9716e0f5b41a5994"
             ]
         ],
-        "timestamp": "2026-12-08T14:51:25.764723938",
+        "timestamp": "2026-12-10T12:57:48.774751217",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"

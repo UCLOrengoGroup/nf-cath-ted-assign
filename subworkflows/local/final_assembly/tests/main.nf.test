@@ -10,6 +10,7 @@ nextflow_workflow {
     tag "transformconsensus"
     tag "collectresults"
     tag "collectresultsfinal"
+    tag "restorefinalresults"
 
     test("predicted_set1 - per-chunk outputs - stub") {
 
@@ -32,6 +33,7 @@ nextflow_workflow {
                 input[8] = channel.of('header', 'stub').collectFile(name: 'predicted_set1_domain_quality.csv', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
                 input[9] = channel.of('header', 'stub').collectFile(name: 'predicted_set1_uniprot.tsv', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
                 input[10] = channel.of('header', 'stub').collectFile(name: 'predicted_set1_foldseek.tsv', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
+                input[11] = channel.empty() // resmaps: only experimental chunks are renumbered
                 """
             }
         }

@@ -11,7 +11,7 @@ process RESTOREPDBNUMBERING {
     tuple val(meta), path(resmaps), path(pdb_tar)
 
     output:
-    tuple val(meta), path("*_restored_chopped_pdbs.tar.gz"), emit: restored_chopped_pdbs
+    tuple val(meta), path("*_restored_chopped_pdbs.tar.gz"), emit: restored_chopped_pdbs_numbering
     tuple val("${task.process}"), val('python'), eval("python --version | sed 's/Python //'"), topic: versions, emit: versions_python
     tuple val("${task.process}"), val('gemmi'), eval("python -c 'import gemmi; print(gemmi.__version__)'"), topic: versions, emit: versions_gemmi
 
@@ -25,7 +25,7 @@ process RESTOREPDBNUMBERING {
     mkdir -p restored_chopped_pdbs resmaps
 
     tar -xzf ${pdb_tar} -C restored_chopped_pdbs
-    unzip -q ${resmaps} -d resmaps
+    python -m zipfile -e ${resmaps} resmaps/
 
     restore_pdb_numbering.py \\
         --pdb_dir restored_chopped_pdbs \\
@@ -35,6 +35,7 @@ process RESTOREPDBNUMBERING {
     --sort=name \\
     --mtime='UTC 1970-01-01' \\
     --owner=0 --group=0 --numeric-owner \\
+    --mode='u=rwX,go=rX' \\
     -czf ${prefix}_restored_chopped_pdbs.tar.gz \\
     -C restored_chopped_pdbs .
 

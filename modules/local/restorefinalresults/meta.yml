@@ -1,0 +1,97 @@
+name: "restorefinalresults"
+description: Restore the original residue numbering of experimental structures in the chopping column of the final results
+keywords:
+  - protein structure
+  - residue numbering
+  - domain
+tools:
+  - restore_final_results.py:
+      description: Pipeline script that maps renumbered domain boundaries back to the original residue numbers and insertion codes
+      homepage: https://github.com/UCLOrengoGroup/nf-cath-ted-assign
+      documentation: https://github.com/UCLOrengoGroup/nf-cath-ted-assign
+      tool_dev_url: https://github.com/UCLOrengoGroup/nf-cath-ted-assign/tree/dev/bin
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'all' ]`
+    - final_results:
+        type: file
+        description: Final per-domain results table, with chopping in renumbered coordinates for experimental structures
+        pattern: "*.tsv"
+        ontologies:
+          - edam: http://edamontology.org/format_3475
+    - resmaps:
+        type: file
+        description: |
+          ZIP archives of residue maps from renumbering, one per experimental chunk.
+          Rows of structures without a residue map are copied unchanged
+        pattern: "*.resmaps.zip"
+        ontologies:
+          - edam: http://edamontology.org/format_3987
+output:
+  restored_final_results:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'all' ]`
+      - "*.restored_final_results.tsv":
+          type: file
+          description: Final results with chopping in the original residue numbering, including insertion codes
+          pattern: "*.restored_final_results.tsv"
+          ontologies:
+            - edam: http://edamontology.org/format_3475
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //"':
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@FernandoDuarteF"
+maintainers:
+  - "@FernandoDuarteF"
+containers:
+  docker:
+    linux/arm64:
+      name: community.wave.seqera.io/library/python:3.13.16--62b853ac64cf37be
+      build_id: bd-62b853ac64cf37be_1
+      scan_id: sc-c62b57e5857b63d7_1
+    linux/amd64:
+      name: community.wave.seqera.io/library/python:3.13.16--0e261d9000df13f5
+      build_id: bd-0e261d9000df13f5_1
+      scan_id: sc-6b4fdcd078f37ec3_1
+  singularity:
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/python:3.13.16--87d59a348d6c3e2c
+      build_id: bd-87d59a348d6c3e2c_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/e1/e1d82fe44fa81305c8472ac6addaacd7d80cebf4f94bf232126d814c73544ba9/data
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/python:3.13.16--7d075f5a79ac9598
+      build_id: bd-7d075f5a79ac9598_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a3/a3f1df1b7ac21563fc24563abb8de5df497c50e5b7bc186b1780cb0320c1af9d/data
+  conda:
+    linux/amd64:
+      lock_file: modules/local/restorefinalresults/.conda-lock/linux_amd64-bd-0e261d9000df13f5_1.txt
+    linux/arm64:
+      lock_file: modules/local/restorefinalresults/.conda-lock/linux_arm64-bd-62b853ac64cf37be_1.txt
