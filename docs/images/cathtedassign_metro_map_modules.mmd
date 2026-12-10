@@ -1,0 +1,118 @@
+%%metro title: nf-cath-ted-assign (all modules)
+%% Render with nf-metro 3.3.0 (https://github.com/seqeralabs/nf-metro): nf-metro render docs/images/cathtedassign_metro_map_modules.mmd
+%%metro output: cathtedassign_metro_map_modules_light.svg | mode=light
+%%metro output: cathtedassign_metro_map_modules_dark.svg | mode=dark
+%%metro file: zip_in | ZIP | Structures
+%%metro file: fsdb_in | TAR.GZ | Foldseek CATH DB
+%%metro file: seg_out | TSV | Segmentation results
+%%metro file: results_out | TSV | Final results
+%%metro file: report_out | HTML | MultiQC
+%%metro off_track: fsdb_in
+%%metro line: predicted | Predicted structures (e.g. AlphaFold DB) | #2db572
+%%metro line: experimental | Experimental structures (PDB) | #0570b0
+%%metro line: reference | Reference data | #9e9e9e | dashed
+%%metro legend: bl
+%%metro grid: input_prep | 0,0
+%%metro grid: segmentation | 1,0
+%%metro grid: chopping | 2,0
+%%metro grid: quality | 3,0
+%%metro grid: results | 4,0
+%%metro grid: homology | 3,1
+%%metro grid: taxonomy | 1,1
+
+graph LR
+    subgraph input_prep [Input preparation]
+        zip_in[ ]
+        createinputzip[CREATEINPUTZIP]
+        chunkbyzip[CHUNKBYZIP]
+        renumberpdb[RENUMBERPDB]
+        filterpdb[FILTERPDB]
+        chunkbyzip_heavy[CHUNKBYZIP_HEAVY]
+
+        zip_in -->|predicted,experimental| createinputzip
+        createinputzip -->|predicted,experimental| chunkbyzip
+        chunkbyzip -->|experimental| renumberpdb
+        renumberpdb -->|experimental| filterpdb
+        chunkbyzip -->|predicted| filterpdb
+        filterpdb -->|predicted,experimental| chunkbyzip_heavy
+    end
+
+    subgraph taxonomy [Taxonomy]
+        getuniprot[GETUNIPROT]
+    end
+
+    subgraph segmentation [Domain segmentation]
+        ted_chainsaw[TED_CHAINSAW]
+        ted_merizo[TED_MERIZO]
+        ted_unidoc[TED_UNIDOC]
+        ted_consensus[TED_CONSENSUS]
+
+        ted_merizo -->|predicted,experimental| ted_unidoc
+        ted_chainsaw -->|predicted,experimental| ted_consensus
+        ted_unidoc -->|predicted,experimental| ted_consensus
+    end
+
+    subgraph chopping [Domain chopping]
+        choppdbzip[CHOPPDBZIP]
+        domainmd5[DOMAINMD5]
+
+        choppdbzip -->|predicted,experimental| domainmd5
+    end
+
+    subgraph quality [Domain quality]
+        stride[STRIDE]
+        measureglobularity[MEASUREGLOBULARITY]
+        domainquality[DOMAINQUALITY]
+        plddt[PLDDT]
+        join_plddt_md5[JOIN_PLDDT_MD5]
+
+        plddt -->|predicted,experimental| join_plddt_md5
+    end
+
+    subgraph homology [CATH homology]
+        fsdb_in[ ]
+        untar[UNTAR]
+        foldseek_easysearch[FOLDSEEK_EASYSEARCH]
+        foldseek_processresults[FOLDSEEK_PROCESSRESULTS]
+        contrasted_annotate[CONTRASTED_ANNOTATE (optional)]
+
+        fsdb_in -->|reference| untar
+        untar -->|reference| foldseek_easysearch
+        foldseek_easysearch -->|predicted,experimental| foldseek_processresults
+    end
+
+    subgraph results [Results]
+        transformconsensus[TRANSFORMCONSENSUS]
+        collectresults[COLLECTRESULTS]
+        seg_out[ ]
+        collectresultsfinal[COLLECTRESULTSFINAL]
+        results_out[ ]
+        multiqc[MULTIQC]
+        report_out[ ]
+
+        collectresults -->|predicted,experimental| seg_out
+        transformconsensus -->|predicted,experimental| collectresultsfinal
+        collectresultsfinal -->|predicted,experimental| results_out
+        collectresultsfinal -->|predicted,experimental| multiqc
+        multiqc -->|predicted,experimental| report_out
+    end
+
+    %% Inter-section edges
+    chunkbyzip_heavy -->|predicted| getuniprot
+    chunkbyzip_heavy -->|predicted,experimental| ted_chainsaw
+    chunkbyzip_heavy -->|predicted,experimental| ted_merizo
+    ted_consensus -->|predicted,experimental| choppdbzip
+    ted_consensus -->|predicted,experimental| collectresults
+    domainmd5 -->|predicted,experimental| stride
+    domainmd5 -->|predicted,experimental| measureglobularity
+    domainmd5 -->|predicted,experimental| domainquality
+    domainmd5 -->|predicted,experimental| plddt
+    domainmd5 -->|predicted,experimental| foldseek_easysearch
+    domainmd5 -->|predicted,experimental| contrasted_annotate
+    stride -->|predicted,experimental| transformconsensus
+    measureglobularity -->|predicted,experimental| collectresultsfinal
+    domainquality -->|predicted,experimental| collectresultsfinal
+    join_plddt_md5 -->|predicted,experimental| collectresultsfinal
+    foldseek_processresults -->|predicted,experimental| collectresultsfinal
+    contrasted_annotate -->|predicted,experimental| collectresultsfinal
+    getuniprot -->|predicted| collectresultsfinal
