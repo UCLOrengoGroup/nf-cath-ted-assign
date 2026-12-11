@@ -39,10 +39,10 @@ contrasTED assigns a CATH superfamily to each chopped domain. It is skipped by d
 
 Its projection head and CATH S95 index are downloaded from the contrasTED release [`model-assets-v1`](https://github.com/dmmiller597/contrasted/releases/tag/model-assets-v1). To use local copies instead, give `--contrasted_head /path/to/aa3di_s20_seed40_head.pt` and `--contrasted_index /path/to/cath_s95_index.pt`.
 
-contrasTED also needs the ProstT5 model (about 11 GB). By default it is downloaded from Hugging Face at a pinned revision on each new run. To download it once and reuse it, give the local folder with `--prostt5_model`:
+contrasTED also needs the ProstT5 model (about 11 GB). By default it is downloaded from Hugging Face at a pinned revision on each new run. To download it once and reuse it, give the local folder with `--prostt5_model`. The folder must contain `model.safetensors` (a download of the older revision `d7d097d` has only `pytorch_model.bin`):
 
 ```bash
-hf download Rostlab/ProstT5 --revision d7d097d5bf9a993ab8f68488b4681d6ca70db9e5 --local-dir /path/to/ProstT5
+hf download Rostlab/ProstT5 --revision af1c8468b4d20bd4e5ea99babdaab08dc941b791 --local-dir /path/to/ProstT5
 ```
 
 ## Running the pipeline

@@ -1,6 +1,6 @@
 process CONTRASTED_ANNOTATE {
     tag "${meta.id}"
-    // Loading ProstT5 (pytorch_model.bin, 11 GB) needs more memory than process_single
+    // ProstT5 (model.safetensors, 11 GB) needs more memory than process_single
     label 'process_medium'
 
     container "quay.io/ecoflowucl/contrasted:1.0.0-7b05148"
