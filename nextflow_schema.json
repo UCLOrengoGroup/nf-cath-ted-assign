@@ -287,8 +287,8 @@
                 },
                 "prostt5_model": {
                     "type": "string",
-                    "default": "https://huggingface.co/Rostlab/ProstT5/resolve/d7d097d5bf9a993ab8f68488b4681d6ca70db9e5",
-                    "description": "Folder or base URL containing the ProstT5 model files (Rostlab/ProstT5).",
+                    "default": "https://huggingface.co/Rostlab/ProstT5/resolve/af1c8468b4d20bd4e5ea99babdaab08dc941b791",
+                    "description": "Folder or base URL containing the ProstT5 model files (Rostlab/ProstT5, with `model.safetensors`).",
                     "help_text": "The model is about 11 GB. The default downloads it from Hugging Face at a pinned revision on each new run; on a cluster, download it once and give the local folder.",
                     "fa_icon": "fas fa-brain"
                 },

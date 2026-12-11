@@ -18,6 +18,7 @@ Initial release of nf-core/cathtedassign, created with the [nf-core](https://nf-
 
 ### `Fixed`
 
+- [#51](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/51) - contrasTED loads ProstT5 from `model.safetensors` (Hugging Face revision `af1c846`) instead of `pytorch_model.bin`: seconds instead of about 25 minutes per load, with identical results. A `--prostt5_model` folder must now contain `model.safetensors`
 - [#52](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/52) - contrasTED container: Foldseek could not start (`libatomic1` and `libgomp1` missing), so contrasTED failed at its 3Di step. New image `1.0.0-7b05148_1`; the module now reports the Foldseek version, so the stub test catches this
 - [#20](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/20) - README states that the pipeline is in development and not an nf-core pipeline, and drops the nf-core branding
 
