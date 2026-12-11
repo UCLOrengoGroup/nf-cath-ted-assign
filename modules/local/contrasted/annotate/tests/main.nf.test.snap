@@ -18,6 +18,13 @@
                         "7b05148"
                     ]
                 ],
+                "2": [
+                    [
+                        "CONTRASTED_ANNOTATE",
+                        "foldseek",
+                        "10.941cd33"
+                    ]
+                ],
                 "annotations": [
                     [
                         {
@@ -32,6 +39,13 @@
                         "CONTRASTED_ANNOTATE",
                         "contrasted",
                         "7b05148"
+                    ]
+                ],
+                "versions_foldseek": [
+                    [
+                        "CONTRASTED_ANNOTATE",
+                        "foldseek",
+                        "10.941cd33"
                     ]
                 ]
             }
