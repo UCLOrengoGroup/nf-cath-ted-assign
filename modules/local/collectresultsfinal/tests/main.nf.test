@@ -24,6 +24,7 @@ nextflow_process {
                 input[3] = channel.of('stub').collectFile(name: 'collected_domain_quality.csv', newLine: true).map { f -> [ [ id:'all' ], f ] }
                 input[4] = channel.of('stub').collectFile(name: 'collected_uniprot.tsv', newLine: true).map { f -> [ [ id:'all' ], f ] }
                 input[5] = channel.of('stub').collectFile(name: 'collected_foldseek.tsv', newLine: true).map { f -> [ [ id:'all' ], f ] }
+                input[6] = [ [:], [] ] // contrasTED skipped
                 """
             }
         }
