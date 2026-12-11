@@ -41,8 +41,6 @@ Only produced when contrasTED is run (see [usage](usage.md#contrasted)). The fin
 
 - `contrasted/annotations/`
   - `<file_id>_<chunk>_annotations.tsv`: one file per segmentation chunk. The nearest CATH S95 domain's superfamily for each chopped domain, with columns `query_id` (domain), `predicted_annotation` (CATH superfamily) and `distance`.
-- `contrasted/`
-  - `collected_contrasted.tsv`: the chunk files combined, as used for the final results.
 
 </details>
 

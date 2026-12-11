@@ -165,15 +165,16 @@ workflow FINAL_ASSEMBLY {
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_foldseek_collected }
 
-    // contrasTED is optional: pass an empty input when it was skipped
+    // contrasTED is optional: pass an empty input when it was skipped.
+    // No storeDir: it would create an empty contrasted/ folder when skipped. The per-chunk
+    // annotations are published by CONTRASTED_ANNOTATE, and the calls are in the final table.
     ch_contrasted
         .map { _meta, contrasted -> contrasted }
         .collectFile(
             name: 'collected_contrasted.tsv',
             sort: { f -> f.name },
             skip: 1,
-            keepHeader: true,
-            storeDir: "${params.outdir}/contrasted"
+            keepHeader: true
         )
         .map { file -> tuple( [id:'all'], file ) }
         .ifEmpty( [ [id:'all'], [] ] )
