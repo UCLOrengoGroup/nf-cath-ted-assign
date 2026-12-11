@@ -1,7 +1,8 @@
-include { TRANSFORMCONSENSUS } from '../../../modules/local/transformconsensus/main'
-include { COLLECTRESULTS } from '../../../modules/local/collectresults/main'
+include { TRANSFORMCONSENSUS  } from '../../../modules/local/transformconsensus/main'
+include { COLLECTRESULTS      } from '../../../modules/local/collectresults/main'
 include { COLLECTRESULTSFINAL } from '../../../modules/local/collectresultsfinal/main'
-include { BENCHMARK } from '../../../modules/local/benchmark/main'
+include { BENCHMARK           } from '../../../modules/local/benchmark/main'
+include { RESTOREFINALRESULTS } from '../../../modules/local/restorefinalresults/main'
 
 workflow FINAL_ASSEMBLY {
 
@@ -17,6 +18,7 @@ workflow FINAL_ASSEMBLY {
     ch_domain_quality
     ch_uniprot
     ch_foldseek
+    ch_resmaps // channel: [ val(meta), path(zip) ], residue maps of experimental chunks (empty if none
 
     main:
 
@@ -164,7 +166,9 @@ workflow FINAL_ASSEMBLY {
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_foldseek_collected }
 
+    //
     // MODULE: Collect results from some modules (globularity, pLDDT, domain quality, uniprot, foldseek)
+    //
     COLLECTRESULTSFINAL (
         TRANSFORMCONSENSUS.out.tsv,
         ch_globularity_collected,
@@ -172,6 +176,23 @@ workflow FINAL_ASSEMBLY {
         ch_domain_quality_collected,
         ch_uniprot_collected,
         ch_foldseek_collected
+    )
+
+    // Collect residue maps for experimental structures to restore final results to original PDB numbering
+    ch_resmaps
+        .map { _meta, resmaps -> resmaps }
+        .collect()
+        .map { zips -> [ zips ] }
+        .set { ch_resmaps_collected }
+
+    //
+    // MODULE: Restore final results to original PDB numbering for experimental structures
+    //
+    COLLECTRESULTSFINAL.out.tsv.view()
+    ch_resmaps_collected.view()
+
+    RESTOREFINALRESULTS (
+        COLLECTRESULTSFINAL.out.tsv.combine( ch_resmaps_collected )
     )
 
     emit:

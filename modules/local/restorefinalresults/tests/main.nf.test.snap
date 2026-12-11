@@ -1,0 +1,43 @@
+{
+    "all - final results and resmaps - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "all"
+                        },
+                        "all.restored_final_results.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "RESTOREFINALRESULTS",
+                        "python",
+                        "3.13.16"
+                    ]
+                ],
+                "restored_final_results": [
+                    [
+                        {
+                            "id": "all"
+                        },
+                        "all.restored_final_results.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "RESTOREFINALRESULTS",
+                        "python",
+                        "3.13.16"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-10T12:19:38.692947834",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    }
+}

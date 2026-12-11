@@ -79,7 +79,8 @@ workflow CATHTEDASSIGN {
     //
     POST_TED_PROCESSING (
         TED_SEGMENTATION.out.consensus,
-        PREPARE_INPUT.out.structures
+        PREPARE_INPUT.out.structures,
+        PREPARE_INPUT.out.resmaps
     )
 
     //
@@ -137,7 +138,8 @@ workflow CATHTEDASSIGN {
         STRUCTURE_ANALYSIS.out.join_plddt_md5_output,
         STRUCTURE_ANALYSIS.out.domainquality_output,
         PREPARE_INPUT.out.uniprot,
-        FOLDSEEK.out.results
+        FOLDSEEK.out.results,
+        PREPARE_INPUT.out.resmaps,
     )
 
     //
