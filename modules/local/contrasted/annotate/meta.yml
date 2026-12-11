@@ -70,6 +70,16 @@ output:
       - git -c safe.directory=/opt/contrasted -C /opt/contrasted rev-parse --short HEAD:
           type: eval
           description: The git commit of the contrasTED checkout in the container
+  versions_foldseek:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - foldseek:
+          type: string
+          description: The name of the tool
+      - "foldseek --help |& sed -n 's/.*Version: //p'":
+          type: eval
+          description: The Foldseek version in the container
 topics:
   versions:
     - - ${task.process}:
@@ -81,6 +91,15 @@ topics:
       - git -c safe.directory=/opt/contrasted -C /opt/contrasted rev-parse --short HEAD:
           type: eval
           description: The git commit of the contrasTED checkout in the container
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - foldseek:
+          type: string
+          description: The name of the tool
+      - "foldseek --help |& sed -n 's/.*Version: //p'":
+          type: eval
+          description: The Foldseek version in the container
 authors:
   - "@NSEdmunds"
   - "@chriswyatt1"

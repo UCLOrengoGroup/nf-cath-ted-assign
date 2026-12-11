@@ -18,6 +18,7 @@ Initial release of nf-core/cathtedassign, created with the [nf-core](https://nf-
 
 ### `Fixed`
 
+- [#52](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/52) - contrasTED container: Foldseek could not start (`libatomic1` and `libgomp1` missing), so contrasTED failed at its 3Di step. New image `1.0.0-7b05148_1`; the module now reports the Foldseek version, so the stub test catches this
 - [#20](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/20) - README states that the pipeline is in development and not an nf-core pipeline, and drops the nf-core branding
 
 - [#12](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/12) - Run nf-test on GitHub-hosted runners; fix `nf-core pipelines lint` failures; remove `--debug` (use `--max_entries` on its own)

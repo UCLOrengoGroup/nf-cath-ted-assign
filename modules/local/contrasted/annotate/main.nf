@@ -3,7 +3,7 @@ process CONTRASTED_ANNOTATE {
     // Loading ProstT5 (pytorch_model.bin, 11 GB) needs more memory than process_single
     label 'process_medium'
 
-    container "quay.io/ecoflowucl/contrasted:1.0.0-7b05148"
+    container "quay.io/ecoflowucl/contrasted:1.0.0-7b05148_1"
 
     input:
     tuple val(meta), path(md5_file), path(pdb_tar)  // md5 table (column 1 file name, column 4 sequence) and the chunk's chopped domain PDBs (tar.gz)
@@ -15,6 +15,8 @@ process CONTRASTED_ANNOTATE {
     tuple val(meta), path("annotations/${prefix}_annotations.tsv"), emit: annotations
     // safe.directory: the task runs as the host user, but the checkout in the image is owned by root
     tuple val("${task.process}"), val('contrasted'), eval("git -c safe.directory=/opt/contrasted -C /opt/contrasted rev-parse --short HEAD"), emit: versions_contrasted, topic: versions
+    // Only the Foldseek binary is copied into the image: if it can't start, the version is empty and the stub test fails
+    tuple val("${task.process}"), val('foldseek'), eval("foldseek --help |& sed -n 's/.*Version: //p'"), emit: versions_foldseek, topic: versions
 
     when:
     task.ext.when == null || task.ext.when
