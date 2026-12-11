@@ -3,7 +3,7 @@ process DOMAINQUALITY {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "ghcr.io/uclorengogroup/domain-annotation-pipeline-ted-tools:dev-arm64-latest"
+    container "ghcr.io/uclorengogroup/domain-annotation-pipeline-ted-tools:dev-latest"
 
     input:
     tuple val(meta), path(pdb_tar)

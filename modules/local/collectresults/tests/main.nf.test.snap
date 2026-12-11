@@ -1,0 +1,57 @@
+{
+    "collected segmentation outputs - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "all"
+                        },
+                        "all_domain_assignments.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "COLLECTRESULTS",
+                        "python",
+                        "3.13.16"
+                    ]
+                ],
+                "2": [
+                    [
+                        "COLLECTRESULTS",
+                        "pandas",
+                        "2.3.3"
+                    ]
+                ],
+                "summary": [
+                    [
+                        {
+                            "id": "all"
+                        },
+                        "all_domain_assignments.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_pandas": [
+                    [
+                        "COLLECTRESULTS",
+                        "pandas",
+                        "2.3.3"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "COLLECTRESULTS",
+                        "python",
+                        "3.13.16"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T18:15:08.476514",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

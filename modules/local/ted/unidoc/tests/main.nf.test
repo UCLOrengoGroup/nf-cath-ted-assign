@@ -5,57 +5,32 @@ nextflow_process {
     process "TED_UNIDOC"
 
     tag "modules"
-    tag "modules_"
+    tag "modules_local"
     tag "ted"
     tag "ted/unidoc"
 
-    test("sarscov2 - bam") {
-
-        when {
-            process {
-                """
-                input[0] = [
-                    [ id:'test' ],
-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/bam/test.paired_end.sorted.bam', checkIfExists: true),
-                ]
-                """
-            }
-        }
-
-        then {
-            assert process.success
-            assertAll(
-                { assert snapshot(
-                    process.out,
-                    process.out.findAll { key, val -> key.startsWith('versions') }
-                ).match() }
-            )
-        }
-
-    }
-
-    test("sarscov2 - bam - stub") {
+    test("predicted_set1 - ids, zip and merizo chopping - stub") {
 
         options "-stub"
 
         when {
+            params {
+                outdir = "$outputDir"
+            }
             process {
                 """
-                input[0] = [
-                    [ id:'test' ],
-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/bam/test.paired_end.sorted.bam', checkIfExists: true),
-                ]
+                input[0] = channel.of('A0A003', 'A0A009DWJ5').collectFile(name: 'predicted_set1_ids_mapping.0.txt', newLine: true, sort: true)
+                    .map { ids -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], ids, file(params.pipelines_testdata_base_path + 'prepare_input/predicted_set1.zip', checkIfExists: true) ] }
+                input[1] = channel.of('stub').collectFile(name: 'predicted_set1_chopping_merizo_sorted.txt', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
                 """
             }
         }
 
         then {
-            assert process.success
             assertAll(
+                { assert process.success },
                 { assert snapshot(process.out).match() }
             )
         }
-
     }
-
 }

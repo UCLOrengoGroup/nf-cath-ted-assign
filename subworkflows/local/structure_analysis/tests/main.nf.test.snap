@@ -1,0 +1,93 @@
+{
+    "predicted_set1 - chopped pdbs and md5 - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "structure_type": "predicted",
+                            "chunk_id": 0
+                        },
+                        "predicted_set1_0_stride_batch.summary:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "structure_type": "predicted",
+                            "chunk_id": 0
+                        },
+                        "predicted_set1_0_domain_globularity.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "structure_type": "predicted",
+                            "chunk_id": 0
+                        },
+                        "predicted_set1_0_domain_quality.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "structure_type": "predicted",
+                            "chunk_id": 0
+                        },
+                        "predicted_set1_0.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "domainquality_output": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "structure_type": "predicted",
+                            "chunk_id": 0
+                        },
+                        "predicted_set1_0_domain_quality.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "globularity_output": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "structure_type": "predicted",
+                            "chunk_id": 0
+                        },
+                        "predicted_set1_0_domain_globularity.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "join_plddt_md5_output": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "structure_type": "predicted",
+                            "chunk_id": 0
+                        },
+                        "predicted_set1_0.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "stride_output": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "structure_type": "predicted",
+                            "chunk_id": 0
+                        },
+                        "predicted_set1_0_stride_batch.summary:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T18:20:57.19166",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

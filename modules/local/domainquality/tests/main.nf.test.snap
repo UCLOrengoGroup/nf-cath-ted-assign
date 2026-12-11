@@ -1,0 +1,33 @@
+{
+    "predicted_set1 - chopped pdbs - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "structure_type": "predicted",
+                            "chunk_id": 0
+                        },
+                        "predicted_set1_0_domain_quality.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "domainquality": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "structure_type": "predicted",
+                            "chunk_id": 0
+                        },
+                        "predicted_set1_0_domain_quality.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T18:16:52.632927",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

@@ -1,5 +1,3 @@
-// TODO nf-core: Once you have added the required tests, please run the following command to build this file:
-// nf-core subworkflows test final_assembly
 nextflow_workflow {
 
     name "Test Subworkflow FINAL_ASSEMBLY"
@@ -7,39 +5,41 @@ nextflow_workflow {
     workflow "FINAL_ASSEMBLY"
 
     tag "subworkflows"
-    tag "subworkflows_"
-    tag "subworkflows/final_assembly"
-    // TODO nf-core: Add tags for all modules used within this subworkflow. Example:
-    tag "samtools"
-    tag "samtools/sort"
-    tag "samtools/index"
+    tag "subworkflows_local"
+    tag "final_assembly"
+    tag "transformconsensus"
+    tag "collectresults"
+    tag "collectresultsfinal"
 
+    test("predicted_set1 - per-chunk outputs - stub") {
 
-    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
-    test("sarscov2 - bam - single_end") {
+        options "-stub"
 
         when {
+            params {
+                outdir = "$outputDir"
+            }
             workflow {
                 """
-                // TODO nf-core: define inputs of the workflow here. Example:
-                input[0] = [
-                    [ id:'test', single_end:false ], // meta map
-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/bam/test.paired_end.sorted.bam', checkIfExists: true),
-                ]
-                input[1] = [
-                    [ id:'genome' ],
-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/bam/test.paired_end.sorted.bam', checkIfExists: true),
-                ]
+                input[0] = channel.of('header', 'stub').collectFile(name: 'predicted_set1_consensus.tsv', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
+                input[1] = channel.of('header', 'stub').collectFile(name: 'predicted_set1_md5.tsv', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
+                input[2] = channel.of('header', 'stub').collectFile(name: 'predicted_set1_stride.summary', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
+                input[3] = channel.of('header', 'stub').collectFile(name: 'predicted_set1_merizo.txt', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
+                input[4] = channel.of('header', 'stub').collectFile(name: 'predicted_set1_unidoc.txt', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
+                input[5] = channel.of('header', 'stub').collectFile(name: 'predicted_set1_chainsaw.txt', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
+                input[6] = channel.of('header', 'stub').collectFile(name: 'predicted_set1_globularity.tsv', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
+                input[7] = channel.of('header', 'stub').collectFile(name: 'predicted_set1_plddt.tsv', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
+                input[8] = channel.of('header', 'stub').collectFile(name: 'predicted_set1_domain_quality.csv', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
+                input[9] = channel.of('header', 'stub').collectFile(name: 'predicted_set1_uniprot.tsv', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
+                input[10] = channel.of('header', 'stub').collectFile(name: 'predicted_set1_foldseek.tsv', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
                 """
             }
         }
+
         then {
-            assert workflow.success
             assertAll(
-                { assert snapshot(
-                    workflow.out
-                    //TODO nf-core: Add all required assertions to verify the test output.
-                ).match() }
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
             )
         }
     }

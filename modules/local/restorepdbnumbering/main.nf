@@ -44,9 +44,6 @@ process RESTOREPDBNUMBERING {
     stub:
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
-    mkdir -p restored_chopped_pdbs
-    touch restored_chopped_pdbs/stub_01.pdb
-    tar -czf ${prefix}_restored_chopped_pdbs.tar.gz -C restored_chopped_pdbs .
-    rm -rf restored_chopped_pdbs
+    echo '' | gzip > ${prefix}_restored_chopped_pdbs.tar.gz
     """
 }

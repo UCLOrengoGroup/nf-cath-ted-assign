@@ -44,6 +44,7 @@ process CHOPPDBZIP {
     --sort=name \\
     --mtime='UTC 1970-01-01' \\
     --owner=0 --group=0 --numeric-owner \\
+    --mode='u=rwX,go=rX' \\
     -czf \$archive \\
     -C ${prefix} .
 
@@ -57,9 +58,6 @@ process CHOPPDBZIP {
     """
     echo $args
 
-    mkdir -p ${prefix}
-    touch ${prefix}/stub_01.pdb
-    tar -czf ${prefix}_chopped_pdbs.tar.gz -C ${prefix} .
-    rm -rf ${prefix}
+    echo '' | gzip > ${prefix}_chopped_pdbs.tar.gz
     """
 }

@@ -1,0 +1,49 @@
+{
+    "predicted_set1 - chopped pdbs - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "batch": 0
+                        },
+                        "predicted_set1_0_foldseek_parsed_results.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "batch": 0
+                        },
+                        "predicted_set1_0.m8:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "aln": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "batch": 0
+                        },
+                        "predicted_set1_0.m8:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "results": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "batch": 0
+                        },
+                        "predicted_set1_0_foldseek_parsed_results.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T18:20:17.61576",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

@@ -75,3 +75,11 @@ authors:
   - "@FernandoDuarteF"
 maintainers:
   - "@FernandoDuarteF"
+containers:
+  docker:
+    linux/amd64:
+      name: ghcr.io/uclorengogroup/domain-annotation-pipeline-ted-tools:dev-latest
+      build_id: ""
+    linux/arm64:
+      name: ghcr.io/uclorengogroup/domain-annotation-pipeline-ted-tools:dev-arm64-latest
+      build_id: ""

@@ -1,0 +1,47 @@
+{
+    "predicted_set1 - chopped pdbs - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "structure_type": "predicted",
+                            "chunk_id": 0
+                        },
+                        "predicted_set1_0_domain_globularity.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "MEASUREGLOBULARITY",
+                        "cath-alphaflow",
+                        "0.1.1"
+                    ]
+                ],
+                "globularity": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "structure_type": "predicted",
+                            "chunk_id": 0
+                        },
+                        "predicted_set1_0_domain_globularity.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_cathalphaflow": [
+                    [
+                        "MEASUREGLOBULARITY",
+                        "cath-alphaflow",
+                        "0.1.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T18:18:05.835111",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

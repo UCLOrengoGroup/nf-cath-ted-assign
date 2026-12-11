@@ -31,6 +31,9 @@ nextflow_workflow {
                 input[3] = null
                 input[4] = 25
                 input[5] = 1500
+                input[6] = params.merizo_weights
+                input[7] = params.foldseek_db
+                input[8] = params.foldseek_lookup
                 """
             }
         }
@@ -73,6 +76,9 @@ nextflow_workflow {
                 input[3] = 3
                 input[4] = 25
                 input[5] = 1500
+                input[6] = params.merizo_weights
+                input[7] = params.foldseek_db
+                input[8] = params.foldseek_lookup
                 """
             }
         }

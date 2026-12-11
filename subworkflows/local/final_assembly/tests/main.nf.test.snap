@@ -1,0 +1,61 @@
+{
+    "predicted_set1 - per-chunk outputs - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "all"
+                        },
+                        "all_transformed_consensus.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "all"
+                        },
+                        "all_domain_assignments.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "all"
+                        },
+                        "all_final_results.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "domain_assignments": [
+                    [
+                        {
+                            "id": "all"
+                        },
+                        "all_domain_assignments.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "final_results": [
+                    [
+                        {
+                            "id": "all"
+                        },
+                        "all_final_results.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "transformed_consensus": [
+                    [
+                        {
+                            "id": "all"
+                        },
+                        "all_transformed_consensus.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T19:03:58.857259",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

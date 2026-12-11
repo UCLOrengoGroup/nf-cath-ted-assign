@@ -1,0 +1,47 @@
+{
+    "placeholder input - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "structure_type": "predicted",
+                            "chunk_id": 0
+                        },
+                        "predicted_set1.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "BENCHMARK",
+                        "diffutils",
+                        "3.10"
+                    ]
+                ],
+                "bam": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "structure_type": "predicted",
+                            "chunk_id": 0
+                        },
+                        "predicted_set1.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_diffutils": [
+                    [
+                        "BENCHMARK",
+                        "diffutils",
+                        "3.10"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T18:14:20.299052",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

@@ -2,17 +2,40 @@
     "-profile test": {
         "content": [
             {
+                "CHOPPDBZIP": {
+                    "pdb-tools": "2.5.0",
+                    "python": "3.12.16"
+                },
                 "CHUNKBYZIP": {
                     "python": "3.13.16"
                 },
                 "CHUNKBYZIP_HEAVY": {
                     "python": "3.13.16"
                 },
+                "COLLECTRESULTS": {
+                    "pandas": "2.3.3",
+                    "python": "3.13.16"
+                },
+                "COLLECTRESULTSFINAL": {
+                    "numpy": "2.3.5",
+                    "pandas": "2.3.3",
+                    "python": "3.13.16"
+                },
                 "CREATEINPUTZIP": {
                     "python": "3.13.16"
                 },
+                "DOMAINMD5": {
+                    "cath-alphaflow": "0.1.1"
+                },
                 "FILTERPDB": {
                     "gemmi": "0.7.5",
+                    "python": "3.13.16"
+                },
+                "FOLDSEEK_EASYSEARCH": {
+                    "foldseek": "10.941cd33"
+                },
+                "FOLDSEEK_PROCESSRESULTS": {
+                    "click": "8.5.0",
                     "python": "3.13.16"
                 },
                 "GETUNIPROT": {
@@ -20,15 +43,71 @@
                     "python": "3.13.16",
                     "requests": "2.34.2"
                 },
+                "JOIN_PLDDT_MD5": {
+                    "gawk": "5.3.1"
+                },
+                "MEASUREGLOBULARITY": {
+                    "cath-alphaflow": "0.1.1"
+                },
+                "PLDDT": {
+                    "python": "3.10.22"
+                },
                 "RENUMBERPDB": {
                     "gemmi": "0.7.5",
                     "python": "3.13.16"
+                },
+                "STRIDE": {
+                    "python": "3.10.22"
+                },
+                "TRANSFORMCONSENSUS": {
+                    "python": "3.13.16"
+                },
+                "UNTAR": {
+                    "untar": 1.34
                 },
                 "Workflow": {
                     "nf-core/cathtedassign": "v1.0.0dev"
                 }
             },
             [
+                "chainsaw",
+                "chainsaw/collected_chainsaw.tsv",
+                "chopped_pdbs",
+                "chopped_pdbs/experimental_set1_0_chopped_pdbs.tar.gz",
+                "chopped_pdbs/predicted_set1_0_chopped_pdbs.tar.gz",
+                "chopped_pdbs/predicted_set1_1_chopped_pdbs.tar.gz",
+                "chopped_pdbs/predicted_set2_0_chopped_pdbs.tar.gz",
+                "collectresults",
+                "collectresults/all_domain_assignments.tsv",
+                "collectresultsfinal",
+                "collectresultsfinal/all_final_results.tsv",
+                "consensus",
+                "consensus/collected_consensus.tsv",
+                "domain_quality",
+                "domain_quality/collected_domain_quality.csv",
+                "errors",
+                "foldseek",
+                "foldseek/collected_foldseek.tsv",
+                "foldseek/easysearch",
+                "foldseek/easysearch/experimental_set1_0.m8",
+                "foldseek/easysearch/predicted_set1_0.m8",
+                "foldseek/easysearch/predicted_set1_1.m8",
+                "foldseek/easysearch/predicted_set2_0.m8",
+                "foldseek/processresults",
+                "foldseek/processresults/experimental_set1_0_foldseek_parsed_results.tsv",
+                "foldseek/processresults/predicted_set1_0_foldseek_parsed_results.tsv",
+                "foldseek/processresults/predicted_set1_1_foldseek_parsed_results.tsv",
+                "foldseek/processresults/predicted_set2_0_foldseek_parsed_results.tsv",
+                "globularity",
+                "globularity/collected_globularity.tsv",
+                "md5",
+                "md5/collected_md5.tsv",
+                "md5/experimental_set1_0_output.tsv",
+                "md5/predicted_set1_0_output.tsv",
+                "md5/predicted_set1_1_output.tsv",
+                "md5/predicted_set2_0_output.tsv",
+                "merizo",
+                "merizo/collected_merizo.tsv",
                 "multiqc",
                 "multiqc/multiqc_data",
                 "multiqc/multiqc_data/llms-full.txt",
@@ -41,6 +120,8 @@
                 "multiqc/multiqc_report.html",
                 "pipeline_info",
                 "pipeline_info/nf_core_cathtedassign_software_mqc_versions.yml",
+                "plddt",
+                "plddt/collected_plddt_with_md5.tsv",
                 "prepare_input",
                 "prepare_input/filter",
                 "prepare_input/filter/experimental_set1_0.filter_metadata.tsv",
@@ -53,21 +134,158 @@
                 "prepare_input/uniprot",
                 "prepare_input/uniprot/predicted_set1_0.uniprot_data.tsv",
                 "prepare_input/uniprot/predicted_set1_1.uniprot_data.tsv",
-                "prepare_input/uniprot/predicted_set2_0.uniprot_data.tsv"
+                "prepare_input/uniprot/predicted_set2_0.uniprot_data.tsv",
+                "stride",
+                "stride/collected_stride.tsv",
+                "structure_analysis",
+                "structure_analysis/domain_quality",
+                "structure_analysis/domain_quality/experimental_set1_0_domain_quality.csv",
+                "structure_analysis/domain_quality/predicted_set1_0_domain_quality.csv",
+                "structure_analysis/domain_quality/predicted_set1_1_domain_quality.csv",
+                "structure_analysis/domain_quality/predicted_set2_0_domain_quality.csv",
+                "structure_analysis/globularity",
+                "structure_analysis/globularity/experimental_set1_0_domain_globularity.tsv",
+                "structure_analysis/globularity/predicted_set1_0_domain_globularity.tsv",
+                "structure_analysis/globularity/predicted_set1_1_domain_globularity.tsv",
+                "structure_analysis/globularity/predicted_set2_0_domain_globularity.tsv",
+                "structure_analysis/plddt",
+                "structure_analysis/plddt/experimental_set1_0_domain_avg_plddt.tsv",
+                "structure_analysis/plddt/predicted_set1_0_domain_avg_plddt.tsv",
+                "structure_analysis/plddt/predicted_set1_1_domain_avg_plddt.tsv",
+                "structure_analysis/plddt/predicted_set2_0_domain_avg_plddt.tsv",
+                "structure_analysis/plddt_with_md5",
+                "structure_analysis/plddt_with_md5/experimental_set1_0.tsv",
+                "structure_analysis/plddt_with_md5/predicted_set1_0.tsv",
+                "structure_analysis/plddt_with_md5/predicted_set1_1.tsv",
+                "structure_analysis/plddt_with_md5/predicted_set2_0.tsv",
+                "structure_analysis/stride",
+                "structure_analysis/stride/experimental_set1_0_stride_batch.summary",
+                "structure_analysis/stride/predicted_set1_0_stride_batch.summary",
+                "structure_analysis/stride/predicted_set1_1_stride_batch.summary",
+                "structure_analysis/stride/predicted_set2_0_stride_batch.summary",
+                "ted",
+                "ted/chainsaw",
+                "ted/chainsaw/experimental_set1_0_chopping_chainsaw.log",
+                "ted/chainsaw/experimental_set1_0_chopping_chainsaw_sorted.txt",
+                "ted/chainsaw/predicted_set1_0_chopping_chainsaw.log",
+                "ted/chainsaw/predicted_set1_0_chopping_chainsaw_sorted.txt",
+                "ted/chainsaw/predicted_set1_1_chopping_chainsaw.log",
+                "ted/chainsaw/predicted_set1_1_chopping_chainsaw_sorted.txt",
+                "ted/chainsaw/predicted_set2_0_chopping_chainsaw.log",
+                "ted/chainsaw/predicted_set2_0_chopping_chainsaw_sorted.txt",
+                "ted/consensus",
+                "ted/consensus/experimental_set1_0_consensus.tsv.changed.txt",
+                "ted/consensus/experimental_set1_0_consensus_sorted.tsv",
+                "ted/consensus/predicted_set1_0_consensus.tsv.changed.txt",
+                "ted/consensus/predicted_set1_0_consensus_sorted.tsv",
+                "ted/consensus/predicted_set1_1_consensus.tsv.changed.txt",
+                "ted/consensus/predicted_set1_1_consensus_sorted.tsv",
+                "ted/consensus/predicted_set2_0_consensus.tsv.changed.txt",
+                "ted/consensus/predicted_set2_0_consensus_sorted.tsv",
+                "ted/merizo",
+                "ted/merizo/experimental_set1_0_chopping_merizo.log",
+                "ted/merizo/experimental_set1_0_chopping_merizo_sorted.txt",
+                "ted/merizo/predicted_set1_0_chopping_merizo.log",
+                "ted/merizo/predicted_set1_0_chopping_merizo_sorted.txt",
+                "ted/merizo/predicted_set1_1_chopping_merizo.log",
+                "ted/merizo/predicted_set1_1_chopping_merizo_sorted.txt",
+                "ted/merizo/predicted_set2_0_chopping_merizo.log",
+                "ted/merizo/predicted_set2_0_chopping_merizo_sorted.txt",
+                "ted/unidoc",
+                "ted/unidoc/experimental_set1_0_chopping_unidoc.log",
+                "ted/unidoc/experimental_set1_0_chopping_unidoc_sorted.txt",
+                "ted/unidoc/predicted_set1_0_chopping_unidoc.log",
+                "ted/unidoc/predicted_set1_0_chopping_unidoc_sorted.txt",
+                "ted/unidoc/predicted_set1_1_chopping_unidoc.log",
+                "ted/unidoc/predicted_set1_1_chopping_unidoc_sorted.txt",
+                "ted/unidoc/predicted_set2_0_chopping_unidoc.log",
+                "ted/unidoc/predicted_set2_0_chopping_unidoc_sorted.txt",
+                "transformconsensus",
+                "transformconsensus/all_transformed_consensus.tsv",
+                "unidoc",
+                "unidoc/collected_unidoc.tsv",
+                "uniprot",
+                "uniprot/collected_uniprot.tsv"
             ],
             [
+                "collected_chainsaw.tsv:md5,61c2ef2c4d5bd565be1b64646b8a0c51",
+                "experimental_set1_0_chopped_pdbs.tar.gz:md5,052b46b3a9ac8d7b1ab484337d44d608",
+                "predicted_set1_0_chopped_pdbs.tar.gz:md5,a92fd7aeee50fefa2eff32ca45821d79",
+                "predicted_set1_1_chopped_pdbs.tar.gz:md5,6c59d6b5051aeb5493d08edcafa8be81",
+                "predicted_set2_0_chopped_pdbs.tar.gz:md5,fdaf6faf69be25021c664f4bcbf9b5d5",
+                "all_domain_assignments.tsv:md5,244b9c00837dce98ec0291a00c86c03a",
+                "all_final_results.tsv:md5,51a3ffe315610acd5d1e78dbb35544de",
+                "collected_consensus.tsv:md5,f3f77b86a8c478f61f30b34339491bb0",
+                "collected_domain_quality.csv:md5,983a00859bf03051bc4f0228c5315c58",
+                "collected_foldseek.tsv:md5,a4d2ea6a6ade377a79dccadbcf6c247a",
+                "experimental_set1_0_foldseek_parsed_results.tsv:md5,4026546c1ad93195592ae3bbd71cb0f7",
+                "predicted_set1_0_foldseek_parsed_results.tsv:md5,3587b85a05f4d19bbad227f7f5df90cb",
+                "predicted_set1_1_foldseek_parsed_results.tsv:md5,6236853a0aaa9d697db46e38856de20c",
+                "predicted_set2_0_foldseek_parsed_results.tsv:md5,cd2c125fa59df700ea606ff9bcf52572",
+                "collected_globularity.tsv:md5,5698f662428bb6db336c760125fb3575",
+                "collected_md5.tsv:md5,f03c6bccafc8b61ded87e4c37a4136db",
+                "experimental_set1_0_output.tsv:md5,e36d8f94dea2879517a58d8276f9717a",
+                "predicted_set1_0_output.tsv:md5,e255ccd0057084eec2afaea6fa2725c2",
+                "predicted_set1_1_output.tsv:md5,2fb1a4a32183e74ee7fab78300af294a",
+                "predicted_set2_0_output.tsv:md5,15779f8180f7c0087eba6c0286d70d05",
+                "collected_merizo.tsv:md5,1a49e36c3aaa2c5558d4b131635d19ba",
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f",
+                "collected_plddt_with_md5.tsv:md5,6019b48e0b4acde6e4ef7597287e9d9d",
                 "experimental_set1_0.filter_metadata.tsv:md5,5bdbf53d812a21efe890e739f8145bab",
                 "predicted_set1_0.filter_metadata.tsv:md5,db3dbe5bac78e005f72bd9e99cc20e59",
                 "predicted_set1_1.filter_metadata.tsv:md5,e04a5210f3c1ad38e2a234fe06f816fb",
                 "predicted_set2_0.filter_metadata.tsv:md5,bd7953d0a4a5661ab7846ba2d10992fb",
-                "experimental_set1_0.renumber_errors.tsv:md5,33b80ecec90caab9c91cdd73bd6fa44a"
+                "experimental_set1_0.renumber_errors.tsv:md5,33b80ecec90caab9c91cdd73bd6fa44a",
+                "collected_stride.tsv:md5,86e2929931dc4e3f42f7f1e92ff502a9",
+                "experimental_set1_0_domain_quality.csv:md5,8ba048c67d8a4836edc7822c534383e0",
+                "predicted_set1_0_domain_quality.csv:md5,b5cacd62cb687c8b82fdbf903974b3bd",
+                "predicted_set1_1_domain_quality.csv:md5,3df23f3eb6fa70ad161a198f32fe2483",
+                "predicted_set2_0_domain_quality.csv:md5,1499aa70d19d1f13b57aa724ce9d68be",
+                "experimental_set1_0_domain_globularity.tsv:md5,9c5f2b4c9f745eb6f20876e731afecbd",
+                "predicted_set1_0_domain_globularity.tsv:md5,ab17887827c392ba778e6cd2423faf1f",
+                "predicted_set1_1_domain_globularity.tsv:md5,edaa87718d46677dfb14ad01f2cb4668",
+                "predicted_set2_0_domain_globularity.tsv:md5,136fb2c97086435deec458afbe961f5b",
+                "experimental_set1_0_domain_avg_plddt.tsv:md5,724f3b6a6f7274bb08d40861bd635b1d",
+                "predicted_set1_0_domain_avg_plddt.tsv:md5,c81a601b3f52ff6042fba3d271cbabdf",
+                "predicted_set1_1_domain_avg_plddt.tsv:md5,213cb580cffd318937ea8864ab04ab99",
+                "predicted_set2_0_domain_avg_plddt.tsv:md5,6ad42ff38ba487b664c0fcdf6e1f0e67",
+                "experimental_set1_0.tsv:md5,f02bc4bfc0daa41d547640d2ac00c8df",
+                "predicted_set1_0.tsv:md5,a0a33fd4cdd369031ba0ab02ff4aede9",
+                "predicted_set1_1.tsv:md5,0b0b408e81c02d30123c8cf350cab4f2",
+                "predicted_set2_0.tsv:md5,db886419268608e6df4268f5ccbc39c7",
+                "experimental_set1_0_stride_batch.summary:md5,419b6427d2a2d8951e372e28d4140fcd",
+                "predicted_set1_0_stride_batch.summary:md5,b714ef608f2d952d40aa17dbe828be25",
+                "predicted_set1_1_stride_batch.summary:md5,40c180d75a4c44912377d45d0c905ceb",
+                "predicted_set2_0_stride_batch.summary:md5,284e0f39c6693c9a60b090961820a55e",
+                "experimental_set1_0_chopping_chainsaw_sorted.txt:md5,06c1315e34109d941ad48c7db4000e2d",
+                "predicted_set1_0_chopping_chainsaw_sorted.txt:md5,93ba93a33d0768bbb77fced0a23e37ab",
+                "predicted_set1_1_chopping_chainsaw_sorted.txt:md5,c53312bf42472425baa87eecd01e254a",
+                "predicted_set2_0_chopping_chainsaw_sorted.txt:md5,0d32e42a11731f2d8cbd39076a0ea51d",
+                "experimental_set1_0_consensus.tsv.changed.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "experimental_set1_0_consensus_sorted.tsv:md5,6d583d2e105112ba5ae1210225eaadb1",
+                "predicted_set1_0_consensus.tsv.changed.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "predicted_set1_0_consensus_sorted.tsv:md5,62cb1f291c1a078687b46a167437cf6a",
+                "predicted_set1_1_consensus.tsv.changed.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "predicted_set1_1_consensus_sorted.tsv:md5,694d4c880c262878985eb0c3be22bacd",
+                "predicted_set2_0_consensus.tsv.changed.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "predicted_set2_0_consensus_sorted.tsv:md5,ad3e29d99cf2fb5fbaed124658ae93ac",
+                "experimental_set1_0_chopping_merizo_sorted.txt:md5,ebb7b85323e55fbdbb4c4954acf1a4c7",
+                "predicted_set1_0_chopping_merizo_sorted.txt:md5,9281279cde830dc88dffe9c6fe1c77f9",
+                "predicted_set1_1_chopping_merizo_sorted.txt:md5,87b15879427f49a321c64b3b544d5062",
+                "predicted_set2_0_chopping_merizo_sorted.txt:md5,67ee3d2ecff5d4d8d5fba23fb9c6f785",
+                "experimental_set1_0_chopping_unidoc_sorted.txt:md5,e3dc4fcbef98f536bcbec75fdd6da308",
+                "predicted_set1_0_chopping_unidoc_sorted.txt:md5,62e336394e2947839f1b55951fc06dcf",
+                "predicted_set1_1_chopping_unidoc_sorted.txt:md5,28b32445248ffacf1ebbd13ea1b78309",
+                "predicted_set2_0_chopping_unidoc_sorted.txt:md5,c14caaede2096f2a4a7f45aee4bc73a1",
+                "all_transformed_consensus.tsv:md5,1d8a4598d670d4bb93486ab86a216aa2",
+                "collected_unidoc.tsv:md5,bde8137a33119819a32a5a02a9302b75",
+                "collected_uniprot.tsv:md5,dae96ec87d31b11c9716e0f5b41a5994"
             ]
         ],
-        "timestamp": "2026-10-19T08:38:37.472637",
+        "timestamp": "2026-12-08T14:51:25.764723938",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     }
 }

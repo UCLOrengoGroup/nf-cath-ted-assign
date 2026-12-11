@@ -1,0 +1,43 @@
+{
+    "collected consensus, md5 and stride - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "all"
+                        },
+                        "all_transformed_consensus.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "TRANSFORMCONSENSUS",
+                        "python",
+                        "3.13.16"
+                    ]
+                ],
+                "tsv": [
+                    [
+                        {
+                            "id": "all"
+                        },
+                        "all_transformed_consensus.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "TRANSFORMCONSENSUS",
+                        "python",
+                        "3.13.16"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T18:19:54.777182",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

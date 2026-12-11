@@ -1,0 +1,71 @@
+{
+    "collected per-domain outputs - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "all"
+                        },
+                        "all_final_results.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "COLLECTRESULTSFINAL",
+                        "python",
+                        "3.13.16"
+                    ]
+                ],
+                "2": [
+                    [
+                        "COLLECTRESULTSFINAL",
+                        "pandas",
+                        "2.3.3"
+                    ]
+                ],
+                "3": [
+                    [
+                        "COLLECTRESULTSFINAL",
+                        "numpy",
+                        "2.3.5"
+                    ]
+                ],
+                "tsv": [
+                    [
+                        {
+                            "id": "all"
+                        },
+                        "all_final_results.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_numpy": [
+                    [
+                        "COLLECTRESULTSFINAL",
+                        "numpy",
+                        "2.3.5"
+                    ]
+                ],
+                "versions_pandas": [
+                    [
+                        "COLLECTRESULTSFINAL",
+                        "pandas",
+                        "2.3.3"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "COLLECTRESULTSFINAL",
+                        "python",
+                        "3.13.16"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T18:15:20.752405",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

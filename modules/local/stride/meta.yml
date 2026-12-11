@@ -77,3 +77,11 @@ authors:
   - "@FernandoDuarteF"
 maintainers:
   - "@FernandoDuarteF"
+containers:
+  docker:
+    linux/amd64:
+      name: ghcr.io/uclorengogroup/domain-annotation-pipeline-cath-af-cli:dev-latest
+      build_id: ""
+    linux/arm64:
+      name: ghcr.io/uclorengogroup/domain-annotation-pipeline-cath-af-cli:dev-arm64-latest
+      build_id: ""

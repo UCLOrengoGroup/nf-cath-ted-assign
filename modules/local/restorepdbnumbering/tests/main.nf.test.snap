@@ -1,0 +1,61 @@
+{
+    "experimental_set1 - resmaps and chopped pdbs - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "experimental_set1",
+                            "structure_type": "experimental",
+                            "chunk_id": 0
+                        },
+                        "experimental_set1_0_restored_chopped_pdbs.tar.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "1": [
+                    [
+                        "RESTOREPDBNUMBERING",
+                        "python",
+                        "3.13.16"
+                    ]
+                ],
+                "2": [
+                    [
+                        "RESTOREPDBNUMBERING",
+                        "gemmi",
+                        "0.7.5"
+                    ]
+                ],
+                "restored_chopped_pdbs": [
+                    [
+                        {
+                            "id": "experimental_set1",
+                            "structure_type": "experimental",
+                            "chunk_id": 0
+                        },
+                        "experimental_set1_0_restored_chopped_pdbs.tar.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "versions_gemmi": [
+                    [
+                        "RESTOREPDBNUMBERING",
+                        "gemmi",
+                        "0.7.5"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "RESTOREPDBNUMBERING",
+                        "python",
+                        "3.13.16"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T19:50:36.821896",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

@@ -110,8 +110,9 @@ workflow CATHTEDASSIGN {
             error("contrasTED needs --contrasted_head and --contrasted_index, or run with --skip_contrasted")
         }
 
-        // ProstT5 model files, from a local folder or a base URL (default: Hugging Face at a pinned revision)
-        def prostt5_files = [ 'config.json', 'pytorch_model.bin', 'spiece.model', 'tokenizer_config.json', 'special_tokens_map.json', 'added_tokens.json' ]
+        // ProstT5 model files, from a local folder or a base URL (default: Hugging Face at a pinned revision).
+        // model.safetensors, not pytorch_model.bin: it is memory-mapped, so it loads in seconds instead of ~25 min
+        def prostt5_files = [ 'config.json', 'model.safetensors', 'spiece.model', 'tokenizer_config.json', 'special_tokens_map.json', 'added_tokens.json' ]
             .collect { name -> file("${prostt5_model}/${name}", checkIfExists: true) }
 
         CONTRASTED (
