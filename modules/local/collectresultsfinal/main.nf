@@ -14,6 +14,7 @@ process COLLECTRESULTSFINAL {
     tuple val(meta4), path(domain_quality)
     tuple val(meta5), path(taxonomy)
     tuple val(meta6), path(foldseek)
+    tuple val(meta7), path(contrasted) // optional: [ [:], [] ] when contrasTED is skipped
 
     output:
     tuple val(meta), path("*_final_results.tsv"), emit: tsv
@@ -28,6 +29,7 @@ process COLLECTRESULTSFINAL {
     script:
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
+    def contrasted_arg = contrasted ? "-c ${contrasted}" : ''
     """
     combine_results_final.py \\
         $args \\
@@ -37,6 +39,7 @@ process COLLECTRESULTSFINAL {
         -q $domain_quality \\
         -x $taxonomy \\
         -f $foldseek \\
+        $contrasted_arg \\
         -o ${prefix}_final_results.tsv
     """
 
