@@ -75,3 +75,27 @@ authors:
   - "@FernandoDuarteF"
 maintainers:
   - "@FernandoDuarteF"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/gemmi_python:dcda7813bb27249c
+      build_id: bd-dcda7813bb27249c_1
+      scan_id: sc-88a21e25b506deb9_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/gemmi_python:3d12d471fa0d2013
+      build_id: bd-3d12d471fa0d2013_1
+      scan_id: sc-c3da9aea2f7694ff_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/gemmi_python:04981d961f19c104
+      build_id: bd-04981d961f19c104_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/46/46924d668bf244397aff77dda82f0ff9470adc2c9396b20490e5f644688b322a/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/gemmi_python:0f589ff152020468
+      build_id: bd-0f589ff152020468_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/d5/d59bebb87ea99c4524f7b030da0c092852e45f40a749dce083a48ef87b7d0ffc/data
+  conda:
+    linux/amd64:
+      lock_file: modules/local/restorepdbnumbering/.conda-lock/linux_amd64-bd-dcda7813bb27249c_1.txt
+    linux/arm64:
+      lock_file: modules/local/restorepdbnumbering/.conda-lock/linux_arm64-bd-3d12d471fa0d2013_1.txt

@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This document describes the output produced by the pipeline. Most of the plots are taken from the MultiQC report, which summarises results at the end of the pipeline.
+This document describes the output produced by the pipeline.
 
 The directories listed below will be created in the results directory after the pipeline has finished. All paths are relative to the top-level results directory.
 
@@ -10,10 +10,28 @@ The directories listed below will be created in the results directory after the 
 
 The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes data using the following steps:
 
-- [Input preparation](#input-preparation) - Validate input structures, renumber experimental structures and fetch UniProt taxonomy
+- [Input preparation](#input-preparation) - Validate input structures, renumber experimental structures and fetch UniProt taxonomy, Foldseek database, and Merizo weights
+- [TED segmentation](#ted-segmentation) - Segment protein structures into domains using three different tools:
+  - Merizo - Domain segmentation using invariant point attention
+  - Chainsaw - Domain segmentation using convolutional neural networks
+  - UniDoc - Domain parsing from inter-residue distance matrix
+
+  The three predictions are then combined into a consensus, which keeps domains that at least two of the three methods agree on.
+
+- [Post-TED processing](#post-ted-processing) - Chop protein structures into domains based on the consensus boundaries, and calculate an MD5 hash for each chopped domain
+- [Structure analysis](#structure-analysis) - Analyse each chopped domain:
+  - STRIDE - Secondary structure
+  - Globularity - Packing density and normalised radius of gyration
+  - Domain quality - Whether the domain can be split any further, and how domain-like it is (from 0 to 1, higher is more domain-like)
+  - pLDDT - Average per-residue model confidence of each domain (from 0 to 100, higher is more confident; predicted structures only)
+- [Foldseek](#foldseek) - Search each domain against CATH to assign a superfamily
+- [Final assembly](#final-assembly) - Parse results and collect them in summary tables
 - [contrasTED](#contrasted) - Assign a CATH superfamily to each chopped domain (when run without `--skip_contrasted`)
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
+
+> [!WARNING]
+> Experimental structures have no pLDDT, since pLDDT is a confidence produced by structure predictors such as AlphaFold. For these structures the pipeline skips the pLDDT step and sets the score to `100.0000` for every domain (in `structure_analysis/no_plddt_with_md5/`), so pLDDT thresholds have no effect on them.
 
 ### Input preparation
 
@@ -32,15 +50,119 @@ Structures from each input ZIP archive are processed in chunks of `--chunk_size`
 
 </details>
 
+### TED segmentation
+
+Per-chunk outputs are named `<file_id>_<chunk>_*`. The `collected_*.tsv` files concatenate all chunks and are written during [final assembly](#final-assembly).
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `ted/merizo/`
+  - `*_chopping_merizo_sorted.txt`: Merizo domain boundaries for each structure.
+  - `*_chopping_merizo.log`: Merizo log.
+  - `collected_merizo.tsv`: Merizo domain boundaries for all structures.
+- `ted/chainsaw/`
+  - `*_chopping_chainsaw_sorted.txt`: Chainsaw domain boundaries for each structure.
+  - `*_chopping_chainsaw.log`: Chainsaw log.
+  - `collected_chainsaw.tsv`: Chainsaw domain boundaries for all structures.
+- `ted/unidoc/`
+  - `*_chopping_unidoc_sorted.txt`: UniDoc domain boundaries for each structure.
+  - `*_chopping_unidoc.log`: UniDoc log.
+  - `collected_unidoc.tsv`: UniDoc domain boundaries for all structures.
+- `ted/consensus/`
+  - `*_consensus_sorted.tsv`: consensus domain boundaries (`chopping`) and consensus level for each structure.
+  - `*_consensus.tsv.changed.txt`: structures whose boundaries were changed while building the consensus.
+  - `collected_consensus.tsv`: consensus domain boundaries for all structures.
+
+</details>
+
+Boundaries are written as `start-end` residue ranges, with `_` joining the segments of a discontinuous domain and `,` separating domains (for example `1-51_289-388,53-287`). <!-- Double check -->
+
+### Post-TED processing
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `chopped_pdbs/`
+  - `*_chopped_pdbs.tar.gz`: one PDB file per consensus domain, named `<structure>_<domain number>.pdb` (for example `A0A009DWJ5_01.pdb`).
+- `chopped_pdbs_restored/` (experimental structures only)
+  - `*_restored_chopped_pdbs.tar.gz`: the same domain PDB files with the original chain ID and residue numbering restored.
+- `errors/`
+  - `*_empty_file_error.tar.gz`: domains that produced an empty PDB file when chopped.
+- `md5/`
+  - `*_output.tsv`: chain, MD5 hash and sequence of each domain.
+  - `collected_md5.tsv`: MD5 hashes for all structures.
+
+</details>
+
+> [!NOTE]
+> Experimental structures are segmented and chopped after renumbering, so files in `chopped_pdbs/` use the renumbered coordinates (chain `A`, residues from 1). Use `chopped_pdbs_restored/` for the original numbering.
+
+### Structure analysis
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `structure_analysis/stride/`
+  - `*_stride_batch.summary`: secondary structure element counts per domain (helices, strands, turns) per chunk.
+  - `collected_stride.tsv`: secondary structure counts for all domains.
+- `structure_analysis/globularity/`
+  - `*_domain_globularity.tsv`: packing density and normalised radius of gyration per domain per chunk.
+  - `collected_globularity.tsv`: globularity for all domains.
+- `structure_analysis/domain_quality/`
+  - `*_domain_quality.csv`: two quality checks per domain per chunk. `Dom_Domain_Count` is `True` if the domain cannot be split into smaller domains. `DomQual` scores how domain-like the structure is, from 0 to 1 (higher is better).
+  - `collected_domain_quality.csv`: domain quality for all domains.
+- `structure_analysis/plddt/`
+  - `*_domain_avg_plddt.tsv` (predicted structures only): pLDDT per domain per chunk.
+  - `collected_plddt_with_md5.tsv`: pLDDT and MD5 hash for all domains. Experimental structures appear with a pLDDT of `100.0000`.
+- `structure_analysis/plddt_with_md5/` (predicted structures only)
+  - `*.tsv`: average pLDDT and MD5 hash per domain per chunk.
+- `structure_analysis/no_plddt_with_md5/` (experimental structures only)
+  - `*.tsv`: placeholder pLDDT of `100.0000` and MD5 hash per domain per chunk.
+
+</details>
+
+### Foldseek
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `foldseek/easysearch/`
+  - `*.m8`: raw Foldseek hits of each domain against the CATH database.
+- `foldseek/processresults/`
+  - `*_foldseek_parsed_results.tsv`: best CATH match per domain with E-value, TM-score, coverage and match type.
+- `foldseek/`
+  - `collected_foldseek.tsv`: parsed Foldseek results for all chunks.
+
+</details>
+
+### Final assembly
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `uniprot/`
+  - `collected_uniprot.tsv`: UniProt information for all strcutures.
+- `transformconsensus/`
+  - `all_transformed_consensus.tsv`: consensus domains with MD5 hash, residue and segment counts, and secondary structure counts.
+- `collectresults/`
+  - `all_domain_assignments.tsv`: Chainsaw, Merizo and UniDoc boundaries side by side for each structure.
+- `collectresultsfinal/`
+  - `all_final_results.tsv`: final per-domain table, combining the consensus with globularity, pLDDT, domain quality, UniProt and Foldseek results. Experimental structures use the renumbered coordinates in the `chopping` column.
+- `restorefinalresults/` (only when the run includes experimental structures)
+  - `all.restored_final_results.tsv`: the final table with the `chopping` column of experimental structures converted back to the original residue numbering for experimental structures. Predicted structures are unchanged. Use this table instead of `all_final_results.tsv` when the run includes experimental structures.
+
+</details>
+
 ### contrasTED
 
-Only produced when contrasTED is run (see [usage](usage.md#contrasted)). One file per segmentation chunk.
+Only produced when contrasTED is run (see [usage](usage.md#contrasted)). The final results table then gains `contrasted_annotation` (CATH superfamily) and `contrasted_distance`, joined on the domain ID.
 
 <details markdown="1">
 <summary>Output files</summary>
 
 - `contrasted/annotations/`
-  - `<file_id>_<chunk>_annotations.tsv`: the nearest CATH S95 domain's superfamily for each chopped domain, with columns `query_id` (domain), `predicted_annotation` (CATH superfamily) and `distance`.
+  - `<file_id>_<chunk>_annotations.tsv`: one file per segmentation chunk. The nearest CATH S95 domain's superfamily for each chopped domain, with columns `query_id` (domain), `predicted_annotation` (CATH superfamily) and `distance`.
 
 </details>
 

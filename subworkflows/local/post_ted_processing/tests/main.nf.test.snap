@@ -25,6 +25,9 @@
                         "predicted_set1_0_output.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
+                "3": [
+                    
+                ],
                 "chopped_pdb": [
                     [
                         {
@@ -47,10 +50,13 @@
                 ],
                 "error_pdb": [
                     
+                ],
+                "restored_pdb": [
+                    
                 ]
             }
         ],
-        "timestamp": "2026-12-07T19:50:47.830082",
+        "timestamp": "2026-12-09T16:36:25.440577",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

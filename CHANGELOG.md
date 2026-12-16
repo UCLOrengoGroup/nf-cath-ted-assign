@@ -13,8 +13,10 @@ Initial release of nf-core/cathtedassign, created with the [nf-core](https://nf-
 - [#13](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/13) - Length-aware second chunking for segmentation (`--heavy_chunk_size`), with the residue count of each chunk's longest structure (`max_residues`) in `meta`; ruff and pytest checks for the `bin/` scripts
 - [#31](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/31) - `CONTRASTED_ANNOTATE` module: CATH superfamily assignment with contrasTED v1.0.0 (ProstT5 AA and Foldseek 3Di embeddings), with its Dockerfile and a stub test
 - [#37](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/37) - Real-data and stub nf-tests and `meta.yml` for `FOLDSEEK_PROCESSRESULTS`; pytest for `bin/format_fs_output.py`
+- [#44](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/44) - Experimental structures through the whole pipeline: `RESTOREPDBNUMBERING` restores the original chain ID and residue numbering in the chopped domain PDBs (`chopped_pdbs_restored/`), `RESTOREFINALRESULTS` writes `all.restored_final_results.tsv` with the `chopping` column in the original numbering, and `NO_PLDDT` (nf-core `gawk`) sets pLDDT to `100.0000` for experimental domains
 - [#40](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/40) - Run contrasTED on the chopped domains (`CONTRASTED` subworkflow), skipped by default (`--skip_contrasted`); `--contrasted_head`, `--contrasted_index` and `--prostt5_model`
 - [#47](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/47) - `--contrasted_head` and `--contrasted_index` default to the contrasTED release `model-assets-v1`
+- [#48](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/48) - contrasTED columns in the final results (`contrasted_annotation`, `contrasted_distance`)
 
 ### `Fixed`
 
@@ -24,6 +26,7 @@ Initial release of nf-core/cathtedassign, created with the [nf-core](https://nf-
 - [#20](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/20) - README states that the pipeline is in development and not an nf-core pipeline, and drops the nf-core branding
 
 - [#12](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/12) - Run nf-test on GitHub-hosted runners; fix `nf-core pipelines lint` failures; remove `--debug` (use `--max_entries` on its own)
+- [#44](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/44) - `PREPARE_INPUT` keeps the original chunk ID in the `meta` of the length-aware chunks, so they can be joined with the residue maps of experimental structures
 
 ### `Dependencies`
 

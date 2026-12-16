@@ -5,10 +5,11 @@ import csv
 from pathlib import Path
 
 def load_resmap(resmap_dir, pdb_id):
-    """Load the residue map by PDB ID."""
+    """Load the residue map by PDB ID, or None if the structure was not renumbered."""
     resmap_file = Path(resmap_dir) / f"{pdb_id}_resmap.tsv"
     if not resmap_file.exists():
-        raise ValueError(f"No residue map found for {pdb_id}")
+        # Predicted structures are never renumbered, so their chopping is already in original numbering
+        return None
 
     residue_map = {}
 
@@ -68,9 +69,10 @@ def main():
             # 1AZZ_01 -> 1AZZ
             pdb_id = row["uniprot_id"].rsplit("_", 1)[0]
             residue_map = load_resmap(args.resmap_dir, pdb_id)
-            row["chopping"] = restore_chopping(
-                row["chopping"],
-                residue_map)
+            if residue_map is not None:
+                row["chopping"] = restore_chopping(
+                    row["chopping"],
+                    residue_map)
             writer.writerow(row)
 
 if __name__ == "__main__":

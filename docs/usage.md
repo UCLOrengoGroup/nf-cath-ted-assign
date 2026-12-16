@@ -1,12 +1,10 @@
 # nf-core/cathtedassign: Usage
 
-## :warning: Please read this documentation on the nf-core website: [https://nf-co.re/cathtedassign/usage](https://nf-co.re/cathtedassign/usage)
-
 > _Documentation of pipeline parameters is generated automatically from the pipeline schema and can no longer be found in markdown files._
 
 ## Introduction
 
-nf-core/cathtedassign annotates protein structures with CATH/TED domains. Structures are supplied as ZIP archives of PDB files, for example AlphaFold DB models or PDB entries.
+This pipeline annotates protein structures with CATH/TED domains. Structures are supplied as ZIP archives of PDB files, for example AlphaFold DB models or PDB entries.
 
 ## Samplesheet input
 
@@ -23,15 +21,24 @@ afdb_shard_2,/path/to/afdb_shard_2.zip,predicted
 pdb_entries,/path/to/pdb_entries.zip,experimental
 ```
 
-| Column           | Description                                                                                                                                                                                                                                         |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `file_id`        | Unique name for the archive. Cannot contain spaces.                                                                                                                                                                                                 |
-| `zip_file`       | Path or URL to a ZIP archive with extension `.zip`. Each structure must be a `<id>.pdb` file at the top level of the archive; the file name (without `.pdb`) is used as the structure ID.                                                           |
-| `structure_type` | Optional. `predicted` (default) for predicted models such as AlphaFold DB, or `experimental` for experimentally determined structures. Experimental structures are renumbered from 1 first, and a map back to the original residue numbers is kept. |
+| Column           | Description                                                                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `file_id`        | Unique name for the archive. Cannot contain spaces.                                                                                                                                             |
+| `zip_file`       | Path or URL to a ZIP archive with extension `.zip`. Each structure must be a `<id>.pdb` file at the top level of the archive; the file name (without `.pdb`) is used as the structure ID.       |
+| `structure_type` | Optional. `predicted` (default) for predicted models such as AlphaFold DB, or `experimental` for experimentally determined structures. See [Experimental structures](#experimental-structures). |
 
 Each structure must be a single model with a single protein chain. Structures that fail these checks, or whose length is outside `--min_chain_residues` and `--max_chain_residues`, are skipped and reported in `prepare_input/filter/` (see the [output documentation](output.md)).
 
 An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
+
+### Experimental structures
+
+Predicted and experimental archives can be mixed in the same run. Structures marked `experimental` are handled differently:
+
+- **Renumbering:** before segmentation, each experimental structure's its chain is renamed `A`, and its residues are renumbered from 1. The pipeline records each residue's original chain ID, residue number and insertion code, so the original numbering can be restored later.
+- **Restored numbering:** chopped domain PDB files and the final results table are converted back to the original numbering, in `chopped_pdbs_restored/` and `restorefinalresults/`. Intermediate files use the renumbered coordinates.
+- **No pLDDT:** pLDDT is a confidence score from structure predictors. The pLDDT step is skipped and every domain gets a placeholder score of `100.0000`.
+- **No UniProt lookup:** UniProt proteome and taxonomy information is only retrieved for predicted structures, so these columns are empty for experimental structures.
 
 ## contrasTED
 
@@ -50,7 +57,7 @@ hf download Rostlab/ProstT5 --revision af1c8468b4d20bd4e5ea99babdaab08dc941b791 
 The typical command for running the pipeline is as follows:
 
 ```bash
-nextflow run nf-core/cathtedassign --input ./samplesheet.csv --outdir ./results  -profile docker
+nextflow run UCLOrengoGroup/nf-cath-ted-assign --input ./samplesheet.csv --outdir ./results  -profile docker
 ```
 
 This will launch the pipeline with the `docker` configuration profile. See below for more information about profiles.
@@ -74,7 +81,7 @@ Pipeline settings can be provided in a `yaml` or `json` file via `-params-file <
 The above pipeline run specified with a params file in yaml format:
 
 ```bash
-nextflow run nf-core/cathtedassign -profile docker -params-file params.yaml
+nextflow run UCLOrengoGroup/nf-cath-ted-assign -profile docker -params-file params.yaml
 ```
 
 with:
@@ -92,14 +99,14 @@ You can also generate such `YAML`/`JSON` files via [nf-core/launch](https://nf-c
 When you run the above command, Nextflow automatically pulls the pipeline code from GitHub and stores it as a cached version. When running the pipeline after this, it will always use the cached version if available - even if the pipeline has been updated since. To make sure that you're running the latest version of the pipeline, make sure that you regularly update the cached version of the pipeline:
 
 ```bash
-nextflow pull nf-core/cathtedassign
+nextflow pull UCLOrengoGroup/nf-cath-ted-assign
 ```
 
 ### Reproducibility
 
 It is a good idea to specify the pipeline version when running the pipeline on your data. This ensures that a specific version of the pipeline code and software are used when you run your pipeline. If you keep using the same tag, you'll be running the same version of the pipeline, even if there have been changes to the code since.
 
-First, go to the [nf-core/cathtedassign releases page](https://github.com/nf-core/cathtedassign/releases) and find the latest pipeline version - numeric only (eg. `1.3.1`). Then specify this when running the pipeline with `-r` (one hyphen) - eg. `-r 1.3.1`. Of course, you can switch to another version by changing the number after the `-r` flag.
+First, go to the [releases page](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/releases) and find the latest pipeline version - numeric only (eg. `1.3.1`). Then specify this when running the pipeline with `-r` (one hyphen) - eg. `-r 1.3.1`. Of course, you can switch to another version by changing the number after the `-r` flag.
 
 This version number will be logged in reports when you run the pipeline, so that you'll know what you used when you look back in the future. For example, at the bottom of the MultiQC reports.
 
@@ -185,7 +192,7 @@ In most cases, you will only need to create a custom config as a one-off but if 
 
 See the main [Nextflow documentation](https://www.nextflow.io/docs/latest/config.html) for more information about creating your own configuration files.
 
-If you have any questions or issues please send us a message on [Slack](https://nf-co.re/join/slack) on the [`#configs` channel](https://nfcore.slack.com/channels/configs).
+If you have any questions or issues please open a [GitHub issue](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/issues).
 
 ## Running in the background
 

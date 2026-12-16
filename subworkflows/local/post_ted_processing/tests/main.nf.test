@@ -9,6 +9,7 @@ nextflow_workflow {
     tag "post_ted_processing"
     tag "choppdbzip"
     tag "domainmd5"
+    tag "restorepdbnumbering"
 
     test("predicted_set1 - consensus and structures - stub") {
 
@@ -23,6 +24,7 @@ nextflow_workflow {
                 input[0] = channel.of('stub').collectFile(name: 'predicted_set1_consensus.tsv', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
                 input[1] = channel.of('A0A003', 'A0A009DWJ5').collectFile(name: 'predicted_set1_ids_mapping.0.txt', newLine: true, sort: true)
                     .map { ids -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], ids, file(params.pipelines_testdata_base_path + 'prepare_input/predicted_set1.zip', checkIfExists: true) ] }
+                input[2] = channel.empty() // resmaps: only experimental chunks are renumbered
                 """
             }
         }

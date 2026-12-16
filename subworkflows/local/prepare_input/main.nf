@@ -78,7 +78,7 @@ workflow PREPARE_INPUT {
         .map { _id, meta, ids, zip -> [ meta, ids, zip ] }
         .branch { meta, _ids, _zip ->
             experimental: meta.structure_type == 'experimental'
-            predicted: true
+            predicted: meta.structure_type == 'predicted'
         }
 
     /*
@@ -127,9 +127,11 @@ workflow PREPARE_INPUT {
     //
     CHUNKBYZIP_HEAVY ( ch_filtered_ids_mapping, heavy_chunk_size )
 
-    // Zips that segmentation chunks read from, keyed by sample ID and file name: [ val(id), val(zip_name), path(zip) ]
+    // Zips that segmentation chunks read from, keyed by sample ID and file name: [ val(id), val(zip_name), val(src_chunk_id), path(zip) ]
     def ch_zips_by_name = ch_to_filter
-        .map { meta, _ids, zip -> [ meta.id, zip.name, zip ] }
+        .map { meta, _ids, zip ->
+            [ meta.id, zip.name, meta.structure_type == 'experimental' ? meta.chunk_id : null, zip ] // Keep chunk_id for experimental structures for downstream merging. For predicted structures, chunk_id is null is, otherwise it messes with the .unique() call.
+        }
         .unique()
 
     // One item per segmentation chunk, with the chunk index and the residue count of its longest
@@ -149,7 +151,9 @@ workflow PREPARE_INPUT {
             }
         }
         .combine( ch_zips_by_name, by: [ 0, 1 ] )
-        .map { _id, _zip_name, meta, ids, zip -> [ meta, ids, zip ] }
+        .map { _id, _zip_name, meta, ids, src_chunk_id, zip ->
+            [ meta + [ src_chunk_id: src_chunk_id ], ids, zip ] // src_chunk_id is null for predicted structures, and the chunk index for experimental structures, which is used for downstream merging.
+        }
 
     /*
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

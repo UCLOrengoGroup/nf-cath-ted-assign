@@ -20,7 +20,17 @@ def strip_domain_suffix(series: pd.Series) -> pd.Series:
     """Removes a trailing domain suffix like _01 or _TED01 from IDs."""
     return series.str.replace(DOMAIN_SUFFIX_RE, '', regex=True)
 
-def run(transform_path, globularity_path, plddt_path, quality_path, foldseek_path, taxonomy_path, output_path):
+def contrasted_column(col: str) -> str:
+    """Name a contrasTED output column in the final table: query_id is the join key,
+    predicted_annotation becomes contrasted_annotation, and any other column gets a
+    contrasted_ prefix, so columns added by later contrasTED versions pass through."""
+    if col == 'query_id':
+        return col
+    if col == 'predicted_annotation':
+        return 'contrasted_annotation'
+    return f'contrasted_{col}'
+
+def run(transform_path, globularity_path, plddt_path, quality_path, foldseek_path, taxonomy_path, output_path, contrasted_path=None):
     # Read input files
     transform_df = pd.read_csv(transform_path, sep='\t', dtype=str)
     glob_df = pd.read_csv(globularity_path, sep='\t', dtype=str)
@@ -91,6 +101,13 @@ def run(transform_path, globularity_path, plddt_path, quality_path, foldseek_pat
         tax_df = tax_df.rename(columns={'accession': 'chain_core_id'})
         merged = merged.merge(tax_df, on='chain_core_id', how='left')
 
+    # Merge contrasTED assignments if provided: query_id is the domain ID, as for Foldseek
+    if contrasted_path:
+        ct_df = pd.read_csv(contrasted_path, sep='\t', dtype=str)
+        ct_df = ct_df.rename(columns=contrasted_column)
+        merged = merged.merge(ct_df, left_on='uniprot_id', right_on='query_id', how='left')
+        merged = merged.drop(columns=['query_id'])
+
     # Drop internal join columns
     merged = merged.drop(columns=['chain_core_id', 'join_key'], errors='ignore')
     print("Columns in merged:", merged.columns.tolist())
@@ -143,6 +160,10 @@ def run(transform_path, globularity_path, plddt_path, quality_path, foldseek_pat
         'Q_score'
     ]
 
+    # contrasTED columns, if any, go before the Q-score
+    q_index = final_cols.index('Q_score')
+    final_cols[q_index:q_index] = [col for col in merged.columns if col.startswith('contrasted_')]
+
     # Only keep columns that exist in the merged DataFrame
     final_cols = [col for col in final_cols if col in merged.columns]
 
@@ -157,7 +178,8 @@ if __name__ == "__main__":
     parser.add_argument('-q', '--quality', required=True)
     parser.add_argument('-f', '--foldseek', required=False)
     parser.add_argument('-x', '--taxonomy', required=False)
+    parser.add_argument('-c', '--contrasted', required=False)
     parser.add_argument('-o', '--output', required=True)
     args = parser.parse_args()
 
-    run(args.transform, args.globularity, args.plddt, args.quality, args.foldseek, args.taxonomy, args.output)
+    run(args.transform, args.globularity, args.plddt, args.quality, args.foldseek, args.taxonomy, args.output, args.contrasted)
