@@ -21,6 +21,13 @@
 
 It is a port of [UCLOrengoGroup/domain-annotation-pipeline](https://github.com/UCLOrengoGroup/domain-annotation-pipeline), built from the [nf-core](https://nf-co.re) template and following nf-core guidelines for modules, testing and linting. It is not an nf-core pipeline.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/cathtedassign_metro_map_dark.svg">
+  <img alt="nf-cath-ted-assign metro map" src="docs/images/cathtedassign_metro_map_light.svg">
+</picture>
+
+Steps stacked vertically run in parallel. A [map with every module](docs/images/cathtedassign_metro_map_modules_light.svg) is also available.
+
 ## Pipeline steps and status
 
 | Step                              | What it does                                                                                                                                                                | Status      |
