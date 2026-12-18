@@ -22,6 +22,7 @@ Initial release of nf-core/cathtedassign, created with the [nf-core](https://nf-
 
 - [#51](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/51) - contrasTED loads ProstT5 from `model.safetensors` (Hugging Face revision `af1c846`) instead of `pytorch_model.bin`: seconds instead of about 25 minutes per load, with identical results. A `--prostt5_model` folder must now contain `model.safetensors`
 - [#52](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/52) - contrasTED container: Foldseek could not start (`libatomic1` and `libgomp1` missing), so contrasTED failed at its 3Di step. New image `1.0.0-7b05148_1`; the module now reports the Foldseek version, so the stub test catches this
+- [#53](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/53) - Command-line params work on Nextflow 26.04+, which passes them as strings: `--max_entries 5`, `--foldseek_chunks_per_batch 2` and `--max_chain_residues 500` crashed, and `--skip_contrasted false` or `--validate_params false` had no effect
 - [#20](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/20) - README states that the pipeline is in development and not an nf-core pipeline, and drops the nf-core branding
 
 - [#12](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/12) - Run nf-test on GitHub-hosted runners; fix `nf-core pipelines lint` failures; remove `--debug` (use `--max_entries` on its own)
