@@ -1,0 +1,74 @@
+nextflow_workflow {
+
+    name "Test Subworkflow TEDLH"
+    script "../main.nf"
+    workflow "TEDLH"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "tedlh"
+    tag "tedlh/downloaddb"
+    tag "tedlh/hhblits"
+    tag "tedlh/processresults"
+    tag "untar"
+
+    // Three domains get their own superfamily. The best hit of 2wteA02 (1.10.10.10) covers too little of the
+    // domain and profile, so it stays unknown. The mini database is 12 profiles from TED-LH lite.
+    // The same table is given as two chunks, to check that every chunk is searched.
+    test("homcheck fixtures - two chunks - mini TED-LH database") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            workflow {
+                """
+                input[0] = channel.of(0, 1).map { chunk_id -> [
+                    [ id:'test', chunk_id:chunk_id ],
+                    file(params.pipelines_testdata_base_path + 'homcheck/contrasted_test_md5.tsv', checkIfExists: true)
+                ] }
+                input[1] = 'lite'
+                input[2] = params.pipelines_testdata_base_path + 'homcheck/tedlh_test_db.tar.gz'
+                """
+            }
+        }
+
+        then {
+            def assignments = path(workflow.out.annotations[0][1]).readLines().drop(1).collect { line -> line.split('\t') }.collect { cols -> [ cols[0], cols[1] ] }
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.out.annotations.size() == 2 },
+                { assert assignments == [ ['1nl0L01', '2.60.40.10'], ['2wteA02', 'unknown'], ['4ar9A03', '3.30.980.50'], ['6egeD01', '3.30.200.20'] ] },
+                { assert snapshot(workflow.out.annotations.sort { item -> item[0].chunk_id }).match() }
+            )
+        }
+    }
+
+    test("homcheck fixtures - download TED-LH lite - stub") {
+
+        options "-stub"
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            workflow {
+                """
+                input[0] = channel.of([
+                    [ id:'test', chunk_id:0 ],
+                    file(params.pipelines_testdata_base_path + 'homcheck/contrasted_test_md5.tsv', checkIfExists: true)
+                ])
+                input[1] = 'lite'
+                input[2] = null
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+}

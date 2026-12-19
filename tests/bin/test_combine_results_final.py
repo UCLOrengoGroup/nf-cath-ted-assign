@@ -1,4 +1,4 @@
-"""Tests for the contrasTED columns in bin/combine_results_final.py, run as a script the way COLLECTRESULTSFINAL calls it."""
+"""Tests for the contrasTED and TED-LH columns in bin/combine_results_final.py, run as a script the way COLLECTRESULTSFINAL calls it."""
 
 import csv
 import subprocess
@@ -46,12 +46,14 @@ def write_inputs(tmp_path):
     }
 
 
-def run_combine(tmp_path, contrasted_rows=None):
+def run_combine(tmp_path, contrasted_rows=None, tedlh_rows=None):
     args = [sys.executable, SCRIPT]
     for flag, path in write_inputs(tmp_path).items():
         args += [flag, path]
     if contrasted_rows is not None:
         args += ["-c", write_tsv(tmp_path / "contrasted.tsv", contrasted_rows)]
+    if tedlh_rows is not None:
+        args += ["-l", write_tsv(tmp_path / "tedlh.tsv", tedlh_rows)]
     output = tmp_path / "final_results.tsv"
     subprocess.run(args + ["-o", output], check=True, capture_output=True, text=True)
     with open(output, newline="") as handle:
@@ -115,3 +117,27 @@ def test_q_score_is_unchanged_by_contrasted(tmp_path):
     ])
 
     assert [row["Q_score"] for row in without] == [row["Q_score"] for row in with_contrasted]
+
+
+def test_tedlh_columns_join_on_domain_id_after_contrasted(tmp_path):
+    rows = run_combine(
+        tmp_path,
+        contrasted_rows=[["query_id", "predicted_annotation", "distance"], [DOM1, "1.10.10.10", 0.05]],
+        tedlh_rows=[
+            ["query_id", "annotation", "match_id", "evalue"],
+            [DOM2, "3.30.200.20", "3.30.200.20|2pzpA01|P573961", "1.8e-11"],
+            [DOM1, "unknown", "", ""],
+        ],
+    )
+
+    by_domain = {row["uniprot_id"]: row for row in rows}
+    assert by_domain[DOM1]["tedlh_annotation"] == "unknown"
+    assert by_domain[DOM2]["tedlh_annotation"] == "3.30.200.20"
+    assert by_domain[DOM2]["tedlh_evalue"] == "1.8e-11"
+    assert list(rows[0])[-6:] == [
+        "contrasted_annotation", "contrasted_distance", "tedlh_annotation", "tedlh_match_id", "tedlh_evalue", "Q_score",
+    ]
+
+
+def test_without_tedlh_has_no_tedlh_columns(tmp_path):
+    assert not any(col.startswith("tedlh_") for col in run_combine(tmp_path)[0])

@@ -1,0 +1,45 @@
+{
+    "hhblits reports - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "chunk_id": 0
+                        },
+                        "test_0_tedlh.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "TEDLH_PROCESSRESULTS",
+                        "python",
+                        "3.13.16"
+                    ]
+                ],
+                "annotations": [
+                    [
+                        {
+                            "id": "test",
+                            "chunk_id": 0
+                        },
+                        "test_0_tedlh.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "TEDLH_PROCESSRESULTS",
+                        "python",
+                        "3.13.16"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-19T09:44:31.622684",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

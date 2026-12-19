@@ -28,7 +28,7 @@ It is a port of [UCLOrengoGroup/domain-annotation-pipeline](https://github.com/U
 | Input preparation                 | List the structures in each ZIP archive, split them into chunks, renumber experimental structures, keep single-chain proteins within a length range, fetch UniProt taxonomy | Available   |
 | Domain segmentation and consensus | Chainsaw, Merizo and UniDoc, then a consensus of their domain boundaries ([#3](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/issues/3))                              | Available   |
 | Domain quality checks             | STRIDE, globularity, domain quality, pLDDT ([#6](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/issues/6))                                                            | Available   |
-| CATH homology assignment          | Foldseek search against CATH, then contrasTED and Foldclass ([#7](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/issues/7))                                           | In progress |
+| CATH homology assignment          | Foldseek search against CATH, then contrasTED, TED-LH and Foldclass ([#7](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/issues/7))                                   | In progress |
 | Final results                     | Combine domain boundaries, quality metrics, taxonomy and CATH assignments into one table                                                                                    | In progress |
 
 ## Usage

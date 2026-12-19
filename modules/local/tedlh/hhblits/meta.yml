@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "tedlh_hhblits"
+description: |
+  Search the sequence of each chopped domain in a chunk against TED-LH (TED Library of HMMs)
+  with HHblits. All HH-suite databases in the folder are searched together, so it works with
+  TED-LH lite (one database) and full (three databases).
+keywords:
+  - cath
+  - homology
+  - profile hmm
+  - search
+tools:
+  - hhsuite:
+      description: HH-suite3 for fast remote homology detection and deep protein annotation
+      homepage: https://github.com/soedinglab/hh-suite
+      documentation: https://github.com/soedinglab/hh-suite/wiki
+      tool_dev_url: https://github.com/soedinglab/hh-suite
+      doi: "10.1186/s12859-019-3019-7"
+      licence:
+        - "GPL v3"
+      identifier: biotools:HH-suite
+  - tedlh:
+      description: TED Library of HMMs, profile HMMs of TED domains linked to CATH superfamilies
+      homepage: https://doi.org/10.6084/m9.figshare.28531754
+      documentation: https://doi.org/10.1093/bioinformatics/btag470
+      doi: "10.1093/bioinformatics/btag470"
+      licence:
+        - "Not stated (see the Figshare record)"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'predicted_set1', chunk_id:0 ]`
+    - md5_file:
+        type: file
+        description: Tab-separated md5 table with domain file name in column 1 and sequence in column 4
+        pattern: "*.tsv"
+        ontologies:
+          - edam: http://edamontology.org/format_3475
+  - db:
+      type: directory
+      description: "Folder with one or more TED-LH HH-suite databases (*_{a3m,cs219,hhm}.ff{data,index})"
+output:
+  hhr:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'predicted_set1', chunk_id:0 ]`
+      - "*.hhr.gz":
+          type: file
+          description: HHblits reports of all domains in the chunk, joined into one compressed file
+          pattern: "*.hhr.gz"
+          ontologies:
+            - edam: http://edamontology.org/format_3989
+  versions_hhsuite:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - hhsuite:
+          type: string
+          description: The name of the tool
+      - "hhblits -h | sed -n '1s/HHblits \\(.*\\):/\\1/p'":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - hhsuite:
+          type: string
+          description: The name of the tool
+      - "hhblits -h | sed -n '1s/HHblits \\(.*\\):/\\1/p'":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

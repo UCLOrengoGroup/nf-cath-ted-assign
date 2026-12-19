@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "tedlh"
+description: |
+  Assign a CATH superfamily to each chopped domain from its sequence: search it against the
+  TED-LH profile HMMs (https://doi.org/10.1093/bioinformatics/btag470) with HHblits and keep
+  the best hit that passes the E-value and coverage cutoffs. Downloads TED-LH unless a local
+  database is given.
+keywords:
+  - cath
+  - homology
+  - profile hmm
+  - sequence search
+components:
+  - tedlh/downloaddb
+  - tedlh/hhblits
+  - tedlh/processresults
+  - untar
+input:
+  - ch_domain_md5:
+      type: file
+      description: |
+        md5 table per segmentation chunk (column 1 domain file name, column 4 sequence)
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*.tsv"
+  - version:
+      type: string
+      description: TED-LH database to download, `lite` or `full`. Not used when db is given
+  - db:
+      type: string
+      description: Folder or .tar.gz with a TED-LH database, or null to download it
+output:
+  - annotations:
+      type: file
+      description: |
+        TED-LH assignment for each domain in the chunk
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*_tedlh.tsv"
+  - hhr:
+      type: file
+      description: |
+        HHblits reports of the chunk's domains
+        Structure: [ val(meta), path(hhr.gz) ]
+      pattern: "*.hhr.gz"
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

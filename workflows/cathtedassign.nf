@@ -10,6 +10,7 @@ include { POST_TED_PROCESSING    } from '../subworkflows/local/post_ted_processi
 include { STRUCTURE_ANALYSIS     } from '../subworkflows/local/structure_analysis/main.nf'
 include { FOLDSEEK               } from '../subworkflows/local/foldseek/main.nf'
 include { CONTRASTED             } from '../subworkflows/local/contrasted/main.nf'
+include { TEDLH                  } from '../subworkflows/local/tedlh/main.nf'
 include { FINAL_ASSEMBLY          } from '../subworkflows/local/final_assembly/main.nf'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
@@ -39,6 +40,9 @@ workflow CATHTEDASSIGN {
     prostt5_model
     contrasted_head
     contrasted_index
+    skip_tedlh
+    tedlh_version
+    tedlh_db
     multiqc_config
     multiqc_logo
     multiqc_methods_description
@@ -127,6 +131,20 @@ workflow CATHTEDASSIGN {
     }
 
     //
+    // SUBWORKFLOW TEDLH: Assign CATH superfamilies to the chopped domains from their sequence, with the TED-LH profile HMMs
+    //
+    def ch_tedlh = channel.empty()
+    // A value given on the command line arrives as a string ("false"), so convert it
+    if (!skip_tedlh.toString().toBoolean()) {
+        TEDLH (
+            POST_TED_PROCESSING.out.domain_md5,
+            tedlh_version,
+            tedlh_db
+        )
+        ch_tedlh = TEDLH.out.annotations
+    }
+
+    //
     // SUBWORKFLOW FINAL_ASSEMBLY: Assemble final output files and generate summary reports
     //
     FINAL_ASSEMBLY (
@@ -142,7 +160,8 @@ workflow CATHTEDASSIGN {
         PREPARE_INPUT.out.uniprot,
         FOLDSEEK.out.results,
         PREPARE_INPUT.out.resmaps,
-        ch_contrasted
+        ch_contrasted,
+        ch_tedlh
     )
 
     //

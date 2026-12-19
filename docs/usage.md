@@ -52,6 +52,25 @@ contrasTED also needs the ProstT5 model (about 11 GB). By default it is download
 hf download Rostlab/ProstT5 --revision af1c8468b4d20bd4e5ea99babdaab08dc941b791 --local-dir /path/to/ProstT5
 ```
 
+## TED-LH
+
+TED-LH (TED Library of HMMs, [paper](https://doi.org/10.1093/bioinformatics/btag470)) assigns a CATH superfamily to each chopped domain from its sequence, by searching profile HMMs built from TED domains with HHblits. It covers CATH classes 1 to 3. It is skipped by default for now. To run it, add `--skip_tedlh false`.
+
+There are two versions of the [database](https://doi.org/10.6084/m9.figshare.28531754), chosen with `--tedlh_version`:
+
+| Version          | Profiles                           | Download | Use                                                     |
+| ---------------- | ---------------------------------- | -------- | ------------------------------------------------------- |
+| `lite` (default) | 50,221, one for each CATH domain   | 1.4 GB   | Quick runs and testing                                  |
+| `full`           | 934,186, about 30 GB once unpacked | 7.5 GB   | Finds more remote relatives, so it assigns more domains |
+
+The database is downloaded on each new run. To download it once and reuse it, run this from a copy of the pipeline and give the folder with `--tedlh_db`:
+
+```bash
+python3 bin/download_tedlh.py --version full --outdir /path/to/tedlh_full
+```
+
+A domain gets the superfamily of its best hit with an E-value of at most `--tedlh_evalue` (default `0.001`) that covers at least `--tedlh_min_coverage` (default `0.7`) of both the domain and the profile. Other domains are `unknown`. The paper does not recommend cutoffs for assigning superfamilies: the defaults are the E-value it uses to compare superfamilies and the coverage it requires to link a profile to a CATH domain. To try other cutoffs without repeating the search, change them and add `-resume`.
+
 ## Running the pipeline
 
 The typical command for running the pipeline is as follows:

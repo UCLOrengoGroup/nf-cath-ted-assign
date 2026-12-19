@@ -1,0 +1,35 @@
+nextflow_process {
+
+    name "Test Process TEDLH_DOWNLOADDB"
+    script "../main.nf"
+    process "TEDLH_DOWNLOADDB"
+
+    tag "modules"
+    tag "modules_local"
+    tag "tedlh"
+    tag "tedlh/downloaddb"
+
+    // Stub test only: the smallest database is a 1.4 GB download. The download code is tested in tests/bin/test_download_tedlh.py
+    test("lite - stub") {
+
+        options "-stub"
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = 'lite'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}
