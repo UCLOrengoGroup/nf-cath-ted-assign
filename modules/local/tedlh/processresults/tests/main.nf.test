@@ -1,0 +1,35 @@
+nextflow_process {
+
+    name "Test Process TEDLH_PROCESSRESULTS"
+    script "../main.nf"
+    process "TEDLH_PROCESSRESULTS"
+
+    tag "modules"
+    tag "modules_local"
+    tag "tedlh"
+    tag "tedlh/processresults"
+
+    // Stub test only: real searches are tested in the TEDLH subworkflow, and the parsing in tests/bin/test_format_tedlh_output.py
+    test("hhblits reports - stub") {
+
+        options "-stub"
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of('stub').collectFile(name: 'test.hhr.gz', newLine: true).map { f -> [ [ id:'test', chunk_id:0 ], f ] }
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

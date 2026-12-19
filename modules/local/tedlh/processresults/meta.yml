@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "tedlh_processresults"
+description: |
+  Assign a CATH superfamily to each domain from its TED-LH hits: the superfamily of the lowest
+  E-value hit that passes the E-value and coverage cutoffs, or `unknown` if none does.
+keywords:
+  - cath
+  - homology
+  - profile hmm
+  - superfamily
+tools:
+  - format_tedlh_output.py:
+      description: Pipeline script that picks the best TED-LH hit of each domain
+      homepage: https://github.com/UCLOrengoGroup/nf-cath-ted-assign
+      documentation: https://github.com/UCLOrengoGroup/nf-cath-ted-assign
+      tool_dev_url: https://github.com/UCLOrengoGroup/nf-cath-ted-assign/tree/dev/bin
+      licence:
+        - "MIT"
+      identifier: ""
+  - tedlh:
+      description: TED Library of HMMs, profile HMMs of TED domains linked to CATH superfamilies
+      homepage: https://doi.org/10.6084/m9.figshare.28531754
+      documentation: https://doi.org/10.1093/bioinformatics/btag470
+      doi: "10.1093/bioinformatics/btag470"
+      licence:
+        - "Not stated (see the Figshare record)"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'predicted_set1', chunk_id:0 ]`
+    - hhr:
+        type: file
+        description: HHblits reports of one or more domains searched against TED-LH (TEDLH_HHBLITS)
+        pattern: "*.hhr.gz"
+        ontologies:
+          - edam: http://edamontology.org/format_3989
+output:
+  annotations:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'predicted_set1', chunk_id:0 ]`
+      - "*_tedlh.tsv":
+          type: file
+          description: |
+            One row per domain: query_id, annotation (CATH superfamily or `unknown`), match_id
+            (superfamily|CATH domain|profile), evalue, probability, query_cov, template_cov
+          pattern: "*_tedlh.tsv"
+          ontologies:
+            - edam: http://edamontology.org/format_3475
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //"':
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "tedlh_downloaddb"
+description: |
+  Download the TED-LH profile HMM database (TED Library of HMMs, v1.2) from Figshare and
+  check the md5 of every file. `lite` is one HH-suite database with one profile per CATH
+  domain, `full` is three databases (CATH classes 1 to 3) with every profile.
+keywords:
+  - cath
+  - database
+  - download
+  - profile hmm
+tools:
+  - tedlh:
+      description: TED Library of HMMs, profile HMMs of TED domains linked to CATH superfamilies
+      homepage: https://doi.org/10.6084/m9.figshare.28531754
+      documentation: https://doi.org/10.1093/bioinformatics/btag470
+      doi: "10.1093/bioinformatics/btag470"
+      licence:
+        - "Not stated (see the Figshare record)"
+      identifier: ""
+  - download_tedlh.py:
+      description: Pipeline script that downloads, checks and unpacks TED-LH
+      homepage: https://github.com/UCLOrengoGroup/nf-cath-ted-assign
+      documentation: https://github.com/UCLOrengoGroup/nf-cath-ted-assign
+      tool_dev_url: https://github.com/UCLOrengoGroup/nf-cath-ted-assign/tree/dev/bin
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - version:
+      type: string
+      description: Which TED-LH database to download
+      enum:
+        - lite
+        - full
+output:
+  db:
+    - tedlh_${version}:
+        type: directory
+        description: "Folder with the TED-LH HH-suite databases (*_{a3m,cs219,hhm}.ff{data,index})"
+        pattern: "tedlh_*"
+  versions_tedlh:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - tedlh:
+          type: string
+          description: The name of the tool
+      - "1.2":
+          type: string
+          description: The TED-LH version of the downloaded files
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //"':
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - tedlh:
+          type: string
+          description: The name of the tool
+      - "1.2":
+          type: string
+          description: The TED-LH version of the downloaded files
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

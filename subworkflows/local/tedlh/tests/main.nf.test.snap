@@ -1,0 +1,74 @@
+{
+    "homcheck fixtures - two chunks - mini TED-LH database": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test",
+                        "chunk_id": 0
+                    },
+                    "test_0_tedlh.tsv:md5,7c1a97dbcfb569bb9929d499aa5021d9"
+                ],
+                [
+                    {
+                        "id": "test",
+                        "chunk_id": 1
+                    },
+                    "test_1_tedlh.tsv:md5,7c1a97dbcfb569bb9929d499aa5021d9"
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-19T09:49:46.832886",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "homcheck fixtures - download TED-LH lite - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "chunk_id": 0
+                        },
+                        "test_0_tedlh.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "chunk_id": 0
+                        },
+                        "test_0.hhr.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "annotations": [
+                    [
+                        {
+                            "id": "test",
+                            "chunk_id": 0
+                        },
+                        "test_0_tedlh.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "hhr": [
+                    [
+                        {
+                            "id": "test",
+                            "chunk_id": 0
+                        },
+                        "test_0.hhr.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-19T09:50:08.043628",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

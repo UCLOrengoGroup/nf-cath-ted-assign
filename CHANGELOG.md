@@ -17,6 +17,7 @@ Initial release of nf-core/cathtedassign, created with the [nf-core](https://nf-
 - [#40](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/40) - Run contrasTED on the chopped domains (`CONTRASTED` subworkflow), skipped by default (`--skip_contrasted`); `--contrasted_head`, `--contrasted_index` and `--prostt5_model`
 - [#47](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/47) - `--contrasted_head` and `--contrasted_index` default to the contrasTED release `model-assets-v1`
 - [#48](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/48) - contrasTED columns in the final results (`contrasted_annotation`, `contrasted_distance`)
+- [#55](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/55) - CATH superfamily assignment from sequence with the TED-LH profile HMMs (`TEDLH` subworkflow), lite or full version (`--tedlh_version`, `--tedlh_db`), with settable cutoffs (`--tedlh_evalue`, `--tedlh_min_coverage`) and `tedlh_` columns in the final results. Skipped by default (`--skip_tedlh`)
 
 ### `Fixed`
 
