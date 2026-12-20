@@ -18,6 +18,10 @@
 
 > van Kempen M, Kim SS, Tumescheit C, Mirdita M, Lee J, Gilchrist CLM, Söding J, Steinegger M. Fast and accurate protein structure search with Foldseek. Nat Biotechnol. 2024;42(2):243-246. doi: 10.1038/s41587-023-01773-0.
 
+- [Foldclass](https://doi.org/10.1093/bioinformatics/btaf277)
+
+> Kandathil SM, Lau AMC, Buchan DWA, Jones DT. Foldclass and Merizo-search: scalable structural similarity search for single- and multi-domain proteins using geometric learning. Bioinformatics. 2025;41(5):btaf277. doi: 10.1093/bioinformatics/btaf277.
+
 - [Gemmi](https://doi.org/10.21105/joss.04200)
 
 > Wojdyr M. GEMMI: A library for structural biology. Journal of Open Source Software. 2022;7(73):4200. doi: 10.21105/joss.04200.
@@ -29,6 +33,10 @@
 - [ProstT5](https://doi.org/10.1093/nargab/lqae150)
 
 > Heinzinger M, Weissenow K, Sanchez JG, Henkel A, Mirdita M, Steinegger M, Rost B. Bilingual language model for protein sequence and structure. NAR Genom Bioinform. 2024;6(4):lqae150. doi: 10.1093/nargab/lqae150.
+
+- [TM-align](https://doi.org/10.1093/nar/gki524)
+
+> Zhang Y, Skolnick J. TM-align: a protein structure alignment algorithm based on the TM-score. Nucleic Acids Res. 2005;33(7):2302-9. doi: 10.1093/nar/gki524.
 
 ## Data resources
 

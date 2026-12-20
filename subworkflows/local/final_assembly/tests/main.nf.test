@@ -35,6 +35,7 @@ nextflow_workflow {
                 input[10] = channel.of('header', 'stub').collectFile(name: 'predicted_set1_foldseek.tsv', newLine: true).map { f -> [ [ id:'predicted_set1', structure_type:'predicted', chunk_id:0 ], f ] }
                 input[11] = channel.empty() // resmaps: only experimental chunks are renumbered
                 input[12] = channel.empty() // contrasTED skipped
+                input[13] = channel.empty() // Foldclass skipped
                 """
             }
         }

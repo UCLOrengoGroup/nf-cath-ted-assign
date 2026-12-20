@@ -319,6 +319,57 @@
                     "fa_icon": "fas fa-file"
                 }
             }
+        },
+        "foldclass_options": {
+            "title": "Foldclass options",
+            "type": "object",
+            "fa_icon": "fas fa-cube",
+            "description": "Assign a CATH topology (fold) to the chopped domains from their structure, with Foldclass (https://doi.org/10.1093/bioinformatics/btaf277) and TM-align.",
+            "properties": {
+                "skip_foldclass": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Skip Foldclass (optional step, default true).",
+                    "fa_icon": "fas fa-fast-forward"
+                },
+                "foldclass_min_tmscore": {
+                    "type": "number",
+                    "default": 0.5,
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Assign the topology of the closest CATH domain if the TM-score, normalised by the length of the query domain, is above this value.",
+                    "help_text": "Default: the cutoff used in TED (https://doi.org/10.1126/science.adq4946). A higher value gives fewer but more reliable assignments.",
+                    "fa_icon": "fas fa-filter"
+                },
+                "foldclass_model": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.pt$",
+                    "default": "https://raw.githubusercontent.com/psipred/ted-tools/d386571892c107b1bc13277eba29b10f06dcd045/foldclass/embed/FINAL_foldclass_model.pt",
+                    "description": "Foldclass weights (FINAL_foldclass_model.pt). Default: psipred/ted-tools.",
+                    "fa_icon": "fas fa-file"
+                },
+                "foldclass_db": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.pt$",
+                    "default": "https://github.com/NSEdmunds/domain-annotation-pipeline-assets/releases/download/foldclass-assets-v4.4.0-s95/cath_s95_v4.4.0_class123_foldclass_db.pt",
+                    "description": "Foldclass embeddings of the CATH domains. Default: CATH v4.4.0 S95, classes 1 to 3.",
+                    "help_text": "The CATH codes are read from `--foldseek_lookup`, so it must list every domain in this database.",
+                    "fa_icon": "fas fa-database"
+                },
+                "foldclass_index": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.(targets|index)$",
+                    "default": "https://github.com/NSEdmunds/domain-annotation-pipeline-assets/releases/download/foldclass-assets-v4.4.0-s95/cath_s95_v4.4.0_class123_foldclass_db.targets",
+                    "description": "Names, coordinates and sequences of the CATH domains in `--foldclass_db`, in the same order.",
+                    "fa_icon": "fas fa-file"
+                }
+            }
         }
     },
     "allOf": [
@@ -342,6 +393,9 @@
         },
         {
             "$ref": "#/$defs/contrasted_options"
+        },
+        {
+            "$ref": "#/$defs/foldclass_options"
         }
     ]
 }

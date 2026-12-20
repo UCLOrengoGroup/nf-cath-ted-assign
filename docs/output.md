@@ -27,6 +27,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [Foldseek](#foldseek) - Search each domain against CATH to assign a superfamily
 - [Final assembly](#final-assembly) - Parse results and collect them in summary tables
 - [contrasTED](#contrasted) - Assign a CATH superfamily to each chopped domain (when run without `--skip_contrasted`)
+- [Foldclass](#foldclass) - Assign a CATH topology (fold) to each chopped domain (when run without `--skip_foldclass`)
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -163,6 +164,23 @@ Only produced when contrasTED is run (see [usage](usage.md#contrasted)). The fin
 
 - `contrasted/annotations/`
   - `<file_id>_<chunk>_annotations.tsv`: one file per segmentation chunk. The nearest CATH S95 domain's superfamily for each chopped domain, with columns `query_id` (domain), `predicted_annotation` (CATH superfamily) and `distance`.
+
+</details>
+
+### Foldclass
+
+Only produced when Foldclass is run (see [usage](usage.md#foldclass)). The final results table then gains the columns below with the prefix `foldclass_`, joined on the domain ID.
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `foldclass/`
+  - `<file_id>_<chunk>_foldclass.tsv`: one file per segmentation chunk, with one row per domain:
+    - `query_id`: domain.
+    - `annotation`: CATH topology (fold), or `unknown` if the TM-score does not pass the cutoff.
+    - `match_id`: the CATH domain with the most similar embedding, also for `unknown` domains.
+    - `cosine_similarity`: similarity of the two embeddings (1 is identical).
+    - `tmscore`: TM-score of the alignment, normalised by the length of the query domain.
 
 </details>
 

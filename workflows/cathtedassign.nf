@@ -4,6 +4,7 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
+include { FOLDCLASS_SEARCH       } from '../modules/local/foldclass/search/main'
 include { PREPARE_INPUT          } from '../subworkflows/local/prepare_input/main.nf'
 include { TED_SEGMENTATION       } from '../subworkflows/local/ted_segmentation/main.nf'
 include { POST_TED_PROCESSING    } from '../subworkflows/local/post_ted_processing/main.nf'
@@ -39,6 +40,10 @@ workflow CATHTEDASSIGN {
     prostt5_model
     contrasted_head
     contrasted_index
+    skip_foldclass
+    foldclass_model
+    foldclass_db
+    foldclass_index
     multiqc_config
     multiqc_logo
     multiqc_methods_description
@@ -127,6 +132,22 @@ workflow CATHTEDASSIGN {
     }
 
     //
+    // MODULE: Assign a CATH topology (fold) to the chopped domains with Foldclass
+    //
+    def ch_foldclass = channel.empty()
+    // A value given on the command line arrives as a string ("false"), so convert it
+    if (!skip_foldclass.toString().toBoolean()) {
+        FOLDCLASS_SEARCH (
+            POST_TED_PROCESSING.out.chopped_pdb,
+            channel.value(file(foldclass_model, checkIfExists: true)),
+            channel.value(file(foldclass_db, checkIfExists: true)),
+            channel.value(file(foldclass_index, checkIfExists: true)),
+            PREPARE_INPUT.out.lookup_table
+        )
+        ch_foldclass = FOLDCLASS_SEARCH.out.annotations
+    }
+
+    //
     // SUBWORKFLOW FINAL_ASSEMBLY: Assemble final output files and generate summary reports
     //
     FINAL_ASSEMBLY (
@@ -142,7 +163,8 @@ workflow CATHTEDASSIGN {
         PREPARE_INPUT.out.uniprot,
         FOLDSEEK.out.results,
         PREPARE_INPUT.out.resmaps,
-        ch_contrasted
+        ch_contrasted,
+        ch_foldclass
     )
 
     //

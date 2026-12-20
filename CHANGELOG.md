@@ -17,6 +17,7 @@ Initial release of nf-core/cathtedassign, created with the [nf-core](https://nf-
 - [#40](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/40) - Run contrasTED on the chopped domains (`CONTRASTED` subworkflow), skipped by default (`--skip_contrasted`); `--contrasted_head`, `--contrasted_index` and `--prostt5_model`
 - [#47](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/47) - `--contrasted_head` and `--contrasted_index` default to the contrasTED release `model-assets-v1`
 - [#48](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/48) - contrasTED columns in the final results (`contrasted_annotation`, `contrasted_distance`)
+- [#56](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/56) - Optional CATH topology (fold) assignment with Foldclass and TM-align, as in TED (`FOLDCLASS_SEARCH`), with a settable cutoff (`--foldclass_min_tmscore`) and `foldclass_` columns in the final results. Skipped by default (`--skip_foldclass`)
 
 ### `Fixed`
 
