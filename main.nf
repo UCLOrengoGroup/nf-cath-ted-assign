@@ -21,7 +21,7 @@ include { PIPELINE_COMPLETION     } from './subworkflows/local/utils_nfcore_cath
 
 //
 // From Nextflow 26.04 (strict syntax), command-line params arrive as strings: `--chunk_size 2` gives "2",
-// and `--skip_contrasted false` gives "false", which counts as true. Values from config files or
+// and `--validate_params false` gives "false", which counts as true. Values from config files or
 // -params-file keep their types. Convert the integer and boolean params before using them.
 //
 def asInteger(value) { value instanceof String ? value as Integer : value }
