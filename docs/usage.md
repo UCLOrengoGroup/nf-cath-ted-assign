@@ -52,6 +52,24 @@ contrasTED also needs the ProstT5 model (about 11 GB). By default it is download
 hf download Rostlab/ProstT5 --revision af1c8468b4d20bd4e5ea99babdaab08dc941b791 --local-dir /path/to/ProstT5
 ```
 
+## Foldclass
+
+[Foldclass](https://doi.org/10.1093/bioinformatics/btaf277) assigns a CATH topology (fold, such as `3.40.50`) to each chopped domain from its structure. It is an optional alternative to the other methods, and is skipped by default. To run it, add `--skip_foldclass false`.
+
+It is used as in [TED](https://doi.org/10.1126/science.adq4946): the CATH domain with the most similar Foldclass embedding is aligned to the query domain with TM-align. The query gets the topology of that domain if the TM-score, normalised by the length of the query, is above `--foldclass_min_tmscore` (default `0.5`, the value used in TED). Other domains are `unknown`. It does not assign superfamilies.
+
+The cutoff matters most for domains whose fold is not in CATH. In a test with 800 CATH domains, after removing their close relatives (S35 cluster) or their whole fold from the database:
+
+| `--foldclass_min_tmscore` | Fold in the database: right | Fold in the database: wrong | Fold not in the database: wrong |
+| ------------------------- | --------------------------- | --------------------------- | ------------------------------- |
+| `0.5` (default)           | 83%                         | 1.5%                        | 15%                             |
+| `0.6`                     | 76%                         | 0.9%                        | 4%                              |
+| `0.7`                     | 62%                         | 0.6%                        | 1%                              |
+
+Foldclass was trained on CATH v4.3, so it may do less well on new proteins than in this test.
+
+The database covers CATH v4.4.0 (S95), classes 1 to 3, and is about 190 MB. It is downloaded on each new run. To use local copies, give `--foldclass_db`, `--foldclass_index` and `--foldclass_model`. CATH codes are read from `--foldseek_lookup`.
+
 ## Running the pipeline
 
 The typical command for running the pipeline is as follows:

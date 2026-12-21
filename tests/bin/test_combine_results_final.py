@@ -1,4 +1,4 @@
-"""Tests for the contrasTED columns in bin/combine_results_final.py, run as a script the way COLLECTRESULTSFINAL calls it."""
+"""Tests for the contrasTED and Foldclass columns in bin/combine_results_final.py, run as a script the way COLLECTRESULTSFINAL calls it."""
 
 import csv
 import subprocess
@@ -46,12 +46,14 @@ def write_inputs(tmp_path):
     }
 
 
-def run_combine(tmp_path, contrasted_rows=None):
+def run_combine(tmp_path, contrasted_rows=None, foldclass_rows=None):
     args = [sys.executable, SCRIPT]
     for flag, path in write_inputs(tmp_path).items():
         args += [flag, path]
     if contrasted_rows is not None:
         args += ["-c", write_tsv(tmp_path / "contrasted.tsv", contrasted_rows)]
+    if foldclass_rows is not None:
+        args += ["--foldclass", write_tsv(tmp_path / "foldclass.tsv", foldclass_rows)]
     output = tmp_path / "final_results.tsv"
     subprocess.run(args + ["-o", output], check=True, capture_output=True, text=True)
     with open(output, newline="") as handle:
@@ -115,3 +117,28 @@ def test_q_score_is_unchanged_by_contrasted(tmp_path):
     ])
 
     assert [row["Q_score"] for row in without] == [row["Q_score"] for row in with_contrasted]
+
+
+def test_foldclass_columns_join_on_domain_id_after_contrasted(tmp_path):
+    rows = run_combine(
+        tmp_path,
+        contrasted_rows=[["query_id", "predicted_annotation", "distance"], [DOM1, "1.10.10.10", 0.05]],
+        foldclass_rows=[
+            ["query_id", "annotation", "match_id", "cosine_similarity", "tmscore"],
+            [DOM2, "3.30.200", "6yz4A01", "0.7830", "0.5359"],
+            [DOM1, "unknown", "3hztA01", "0.6617", "0.4249"],
+        ],
+    )
+
+    by_domain = {row["uniprot_id"]: row for row in rows}
+    assert by_domain[DOM1]["foldclass_annotation"] == "unknown"
+    assert by_domain[DOM2]["foldclass_annotation"] == "3.30.200"
+    assert by_domain[DOM2]["foldclass_tmscore"] == "0.5359"
+    assert list(rows[0])[-7:] == [
+        "contrasted_annotation", "contrasted_distance",
+        "foldclass_annotation", "foldclass_match_id", "foldclass_cosine_similarity", "foldclass_tmscore", "Q_score",
+    ]
+
+
+def test_without_foldclass_has_no_foldclass_columns(tmp_path):
+    assert not any(col.startswith("foldclass_") for col in run_combine(tmp_path)[0])

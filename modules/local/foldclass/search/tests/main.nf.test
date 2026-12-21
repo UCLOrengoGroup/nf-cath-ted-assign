@@ -1,0 +1,75 @@
+nextflow_process {
+
+    name "Test Process FOLDCLASS_SEARCH"
+    script "../main.nf"
+    process "FOLDCLASS_SEARCH"
+
+    tag "modules"
+    tag "modules_local"
+    tag "foldclass"
+    tag "foldclass/search"
+
+    // Fixtures under homcheck/ in the test-data repository:
+    //   chopped_domains.tar.gz             four CATH domains
+    //   foldclass_test_db.{pt,targets}     44 other CATH domains, cut from the default Foldclass database
+    //   CathDomainList.S95.v4.4.0.test     CATH codes of all 48 domains
+    // The weights are the pipeline's default (5 MB)
+
+    test("homcheck fixtures - three folds assigned, one unknown") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = [ [ id:'test', chunk_id:0 ], file(params.pipelines_testdata_base_path + 'homcheck/chopped_domains.tar.gz', checkIfExists: true) ]
+                input[1] = file(params.foldclass_model, checkIfExists: true)
+                input[2] = file(params.pipelines_testdata_base_path + 'homcheck/foldclass_test_db.pt', checkIfExists: true)
+                input[3] = file(params.pipelines_testdata_base_path + 'homcheck/foldclass_test_db.targets', checkIfExists: true)
+                input[4] = file(params.pipelines_testdata_base_path + 'homcheck/CathDomainList.S95.v4.4.0.test', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            def rows = path(process.out.annotations[0][1]).readLines().collect { line -> line.split('\t') }
+            assertAll(
+                { assert process.success },
+                // The last digit of the scores can differ between processors, so compare them rounded
+                { assert snapshot(
+                    rows.collect { row -> row[0..2] },
+                    rows.tail().collect { row -> row[3..4].collect { score -> score.toBigDecimal().setScale(2, java.math.RoundingMode.HALF_UP).toString() } },
+                    process.out.findAll { key, _val -> key.startsWith('versions') }
+                ).match() }
+            )
+        }
+    }
+
+    test("homcheck fixtures - stub") {
+
+        options "-stub"
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = [ [ id:'test', chunk_id:0 ], file(params.pipelines_testdata_base_path + 'homcheck/chopped_domains.tar.gz', checkIfExists: true) ]
+                input[1] = file(params.foldclass_model, checkIfExists: true)
+                input[2] = file(params.pipelines_testdata_base_path + 'homcheck/foldclass_test_db.pt', checkIfExists: true)
+                input[3] = file(params.pipelines_testdata_base_path + 'homcheck/foldclass_test_db.targets', checkIfExists: true)
+                input[4] = file(params.pipelines_testdata_base_path + 'homcheck/CathDomainList.S95.v4.4.0.test', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

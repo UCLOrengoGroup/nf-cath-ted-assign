@@ -1,0 +1,10 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/environment-schema.json
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - bioconda::tmalign=20240303
+  - conda-forge::numpy=2.5.5
+  - conda-forge::python=3.13.16
+  - conda-forge::pytorch-cpu=2.15.0

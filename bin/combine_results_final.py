@@ -30,7 +30,7 @@ def contrasted_column(col: str) -> str:
         return 'contrasted_annotation'
     return f'contrasted_{col}'
 
-def run(transform_path, globularity_path, plddt_path, quality_path, foldseek_path, taxonomy_path, output_path, contrasted_path=None):
+def run(transform_path, globularity_path, plddt_path, quality_path, foldseek_path, taxonomy_path, output_path, contrasted_path=None, foldclass_path=None):
     # Read input files
     transform_df = pd.read_csv(transform_path, sep='\t', dtype=str)
     glob_df = pd.read_csv(globularity_path, sep='\t', dtype=str)
@@ -108,6 +108,12 @@ def run(transform_path, globularity_path, plddt_path, quality_path, foldseek_pat
         merged = merged.merge(ct_df, left_on='uniprot_id', right_on='query_id', how='left')
         merged = merged.drop(columns=['query_id'])
 
+    # Merge Foldclass assignments if provided, in the same way. All their columns get a foldclass_ prefix
+    if foldclass_path:
+        fc_df = pd.read_csv(foldclass_path, sep='\t', dtype=str).add_prefix('foldclass_')
+        merged = merged.merge(fc_df, left_on='uniprot_id', right_on='foldclass_query_id', how='left')
+        merged = merged.drop(columns=['foldclass_query_id'])
+
     # Drop internal join columns
     merged = merged.drop(columns=['chain_core_id', 'join_key'], errors='ignore')
     print("Columns in merged:", merged.columns.tolist())
@@ -160,9 +166,9 @@ def run(transform_path, globularity_path, plddt_path, quality_path, foldseek_pat
         'Q_score'
     ]
 
-    # contrasTED columns, if any, go before the Q-score
+    # contrasTED and Foldclass columns, if any, go before the Q-score
     q_index = final_cols.index('Q_score')
-    final_cols[q_index:q_index] = [col for col in merged.columns if col.startswith('contrasted_')]
+    final_cols[q_index:q_index] = [col for col in merged.columns if col.startswith(('contrasted_', 'foldclass_'))]
 
     # Only keep columns that exist in the merged DataFrame
     final_cols = [col for col in final_cols if col in merged.columns]
@@ -179,7 +185,8 @@ if __name__ == "__main__":
     parser.add_argument('-f', '--foldseek', required=False)
     parser.add_argument('-x', '--taxonomy', required=False)
     parser.add_argument('-c', '--contrasted', required=False)
+    parser.add_argument('--foldclass', required=False)
     parser.add_argument('-o', '--output', required=True)
     args = parser.parse_args()
 
-    run(args.transform, args.globularity, args.plddt, args.quality, args.foldseek, args.taxonomy, args.output, args.contrasted)
+    run(args.transform, args.globularity, args.plddt, args.quality, args.foldseek, args.taxonomy, args.output, args.contrasted, args.foldclass)
