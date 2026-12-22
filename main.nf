@@ -18,6 +18,15 @@
 include { CATHTEDASSIGN  } from './workflows/cathtedassign'
 include { PIPELINE_INITIALISATION } from './subworkflows/local/utils_nfcore_cathtedassign_pipeline'
 include { PIPELINE_COMPLETION     } from './subworkflows/local/utils_nfcore_cathtedassign_pipeline'
+
+//
+// From Nextflow 26.04 (strict syntax), command-line params arrive as strings: `--chunk_size 2` gives "2",
+// and `--validate_params false` gives "false", which counts as true. Values from config files or
+// -params-file keep their types. Convert the integer and boolean params before using them.
+//
+def asInteger(value) { value instanceof String ? value as Integer : value }
+def asBoolean(value) { value instanceof String ? value.toBoolean() : value }
+
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     NAMED WORKFLOWS FOR PIPELINE
@@ -39,16 +48,16 @@ workflow NFCORE_CATHTEDASSIGN {
     //
     CATHTEDASSIGN (
         samplesheet,
-        params.chunk_size,
-        params.heavy_chunk_size,
-        params.max_entries,
-        params.min_chain_residues,
-        params.max_chain_residues,
+        asInteger(params.chunk_size),
+        asInteger(params.heavy_chunk_size),
+        asInteger(params.max_entries),
+        asInteger(params.min_chain_residues),
+        asInteger(params.max_chain_residues),
         params.merizo_weights,
         params.foldseek_db,
         params.foldseek_lookup,
-        params.foldseek_chunks_per_batch,
-        params.skip_contrasted,
+        asInteger(params.foldseek_chunks_per_batch),
+        asBoolean(params.skip_contrasted),
         params.prostt5_model,
         params.contrasted_head,
         params.contrasted_index,
@@ -73,15 +82,15 @@ workflow {
     // SUBWORKFLOW: Run initialisation tasks
     //
     PIPELINE_INITIALISATION (
-        params.version,
-        params.validate_params,
-        params.monochrome_logs,
+        asBoolean(params.version),
+        asBoolean(params.validate_params),
+        asBoolean(params.monochrome_logs),
         args,
         params.outdir,
         params.input,
         params.help,
-        params.help_full,
-        params.show_hidden
+        asBoolean(params.help_full),
+        asBoolean(params.show_hidden)
     )
 
     //
@@ -96,9 +105,9 @@ workflow {
     PIPELINE_COMPLETION (
         params.email,
         params.email_on_fail,
-        params.plaintext_email,
+        asBoolean(params.plaintext_email),
         params.outdir,
-        params.monochrome_logs,
+        asBoolean(params.monochrome_logs),
         NFCORE_CATHTEDASSIGN.out.multiqc_report
     )
 }

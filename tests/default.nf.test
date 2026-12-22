@@ -30,4 +30,26 @@ nextflow_pipeline {
             )
         }
     }
+
+    test("-profile test, params as strings") {
+        // From Nextflow 26.04, command-line params arrive as strings (see main.nf). nf-test passes
+        // params in a JSON file, so strings stay strings here on every Nextflow version.
+        when {
+            params {
+                outdir                    = "$outputDir"
+                max_entries               = "5"
+                chunk_size                = "2"
+                heavy_chunk_size          = "2"
+                foldseek_chunks_per_batch = "2"
+                max_chain_residues        = "1500"
+                skip_contrasted           = "true"
+                // On Nextflow 25.10, nf-schema rejects integers given as strings in a params file
+                validate_params           = "false"
+            }
+        }
+
+        then {
+            assert workflow.success
+        }
+    }
 }
