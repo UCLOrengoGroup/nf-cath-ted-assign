@@ -2,7 +2,7 @@
 name: "collectresultsfinal"
 description: |
   Combine the transformed consensus domains with globularity, pLDDT, domain quality,
-  UniProt taxonomy, Foldseek CATH hits and (optionally) contrasTED assignments into
+  UniProt taxonomy, Foldseek CATH hits and (optionally) contrasTED and TED-LH assignments into
   the final per-domain results table, and compute the Q-score
 keywords:
   - cath
@@ -85,6 +85,17 @@ input:
         pattern: "*.tsv"
         ontologies:
           - edam: http://edamontology.org/format_3475
+  - - meta8:
+        type: map
+        description: Groovy Map, e.g. `[ id:'all' ]`
+    - tedlh:
+        type: file
+        description: |
+          Optional. Collected TED-LH assignments (TEDLH_PROCESSRESULTS).
+          Pass `[]` when TED-LH is skipped
+        pattern: "*.tsv"
+        ontologies:
+          - edam: http://edamontology.org/format_3475
 output:
   tsv:
     - - meta:
@@ -94,7 +105,8 @@ output:
           type: file
           description: |
             Final results, one row per domain. With contrasTED, adds contrasted_annotation,
-            contrasted_distance and any further contrasTED columns (prefixed contrasted_)
+            contrasted_distance and any further contrasTED columns (prefixed contrasted_).
+            With TED-LH, adds its columns (prefixed tedlh_)
           pattern: "*_final_results.tsv"
           ontologies:
             - edam: http://edamontology.org/format_3475

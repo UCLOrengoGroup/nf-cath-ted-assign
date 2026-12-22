@@ -15,6 +15,7 @@ process COLLECTRESULTSFINAL {
     tuple val(meta5), path(taxonomy)
     tuple val(meta6), path(foldseek)
     tuple val(meta7), path(contrasted) // optional: [ [:], [] ] when contrasTED is skipped
+    tuple val(meta8), path(tedlh)      // optional: [ [:], [] ] when TED-LH is skipped
 
     output:
     tuple val(meta), path("*_final_results.tsv"), emit: tsv
@@ -30,6 +31,7 @@ process COLLECTRESULTSFINAL {
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
     def contrasted_arg = contrasted ? "-c ${contrasted}" : ''
+    def tedlh_arg = tedlh ? "-l ${tedlh}" : ''
     """
     combine_results_final.py \\
         $args \\
@@ -40,6 +42,7 @@ process COLLECTRESULTSFINAL {
         -x $taxonomy \\
         -f $foldseek \\
         $contrasted_arg \\
+        $tedlh_arg \\
         -o ${prefix}_final_results.tsv
     """
 

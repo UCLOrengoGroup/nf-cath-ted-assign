@@ -319,6 +319,54 @@
                     "fa_icon": "fas fa-file"
                 }
             }
+        },
+        "tedlh_options": {
+            "title": "TED-LH options",
+            "type": "object",
+            "fa_icon": "fas fa-stream",
+            "description": "Assign CATH superfamilies to the chopped domains from their sequence, with the TED-LH profile HMMs (https://doi.org/10.1093/bioinformatics/btag470) and HHblits.",
+            "properties": {
+                "skip_tedlh": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Skip TED-LH (default true until it has been checked on real data).",
+                    "fa_icon": "fas fa-fast-forward"
+                },
+                "tedlh_version": {
+                    "type": "string",
+                    "default": "lite",
+                    "enum": ["lite", "full"],
+                    "description": "TED-LH database to download: `lite` (1.4 GB) or `full` (7.5 GB, finds more remote relatives).",
+                    "help_text": "`lite` has one profile for each of 50,221 CATH domains. `full` has all 934,186 profiles, and needs about 30 GB of disk space once unpacked. Both cover CATH classes 1 to 3. Not used with `--tedlh_db`.",
+                    "fa_icon": "fas fa-database"
+                },
+                "tedlh_db": {
+                    "type": "string",
+                    "format": "path",
+                    "exists": true,
+                    "description": "Folder (or `.tar.gz`) with a TED-LH database, instead of downloading it on each new run.",
+                    "help_text": "The folder must contain the HH-suite files from https://doi.org/10.6084/m9.figshare.28531754 (`*_{a3m,cs219,hhm}.ff{data,index}`). For the full version, put the three class folders in one folder.",
+                    "fa_icon": "fas fa-folder-open"
+                },
+                "tedlh_evalue": {
+                    "type": ["number", "string"],
+                    "default": 0.001,
+                    "minimum": 0,
+                    "pattern": "^\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+                    "description": "Maximum HHblits E-value to assign a superfamily.",
+                    "help_text": "For example `0.001` or `1e-5`. Default: the cutoff the TED-LH paper uses to compare superfamilies. The paper does not recommend a cutoff for assigning them.",
+                    "fa_icon": "fas fa-filter"
+                },
+                "tedlh_min_coverage": {
+                    "type": "number",
+                    "default": 0.7,
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Minimum fraction of both the domain and the TED-LH profile that the hit must cover.",
+                    "help_text": "Default: the coverage the TED-LH paper requires to link a profile to a CATH domain.",
+                    "fa_icon": "fas fa-arrows-alt-h"
+                }
+            }
         }
     },
     "allOf": [
@@ -342,6 +390,9 @@
         },
         {
             "$ref": "#/$defs/contrasted_options"
+        },
+        {
+            "$ref": "#/$defs/tedlh_options"
         }
     ]
 }

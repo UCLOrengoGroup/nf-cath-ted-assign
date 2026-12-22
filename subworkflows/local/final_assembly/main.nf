@@ -19,6 +19,7 @@ workflow FINAL_ASSEMBLY {
     ch_foldseek
     ch_resmaps // channel: [ val(meta), path(zip) ], residue maps of experimental chunks (empty if none
     ch_contrasted // channel: [ val(meta), path(tsv) ], contrasTED annotations per chunk (empty when skipped)
+    ch_tedlh // channel: [ val(meta), path(tsv) ], TED-LH annotations per chunk (empty when skipped)
 
     main:
 
@@ -181,7 +182,20 @@ workflow FINAL_ASSEMBLY {
         .ifEmpty( [ [id:'all'], [] ] )
         .set { ch_contrasted_collected }
 
-    // MODULE: Collect results from some modules (globularity, pLDDT, domain quality, uniprot, foldseek, contrasTED)
+    // TED-LH is optional too, and handled in the same way
+    ch_tedlh
+        .map { _meta, tedlh -> tedlh }
+        .collectFile(
+            name: 'collected_tedlh.tsv',
+            sort: { f -> f.name },
+            skip: 1,
+            keepHeader: true
+        )
+        .map { file -> tuple( [id:'all'], file ) }
+        .ifEmpty( [ [id:'all'], [] ] )
+        .set { ch_tedlh_collected }
+
+    // MODULE: Collect results from some modules (globularity, pLDDT, domain quality, uniprot, foldseek, contrasTED, TED-LH)
     COLLECTRESULTSFINAL (
         TRANSFORMCONSENSUS.out.tsv,
         ch_globularity_collected,
@@ -189,7 +203,8 @@ workflow FINAL_ASSEMBLY {
         ch_domain_quality_collected,
         ch_uniprot_collected,
         ch_foldseek_collected,
-        ch_contrasted_collected
+        ch_contrasted_collected,
+        ch_tedlh_collected
     )
 
     // Collect residue maps for experimental structures to restore final results to original PDB numbering

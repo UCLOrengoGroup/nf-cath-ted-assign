@@ -1,0 +1,61 @@
+{
+    "lite - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        "tedlh_lite_a3m.ffdata:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "tedlh_lite_a3m.ffindex:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "tedlh_lite_cs219.ffdata:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "tedlh_lite_cs219.ffindex:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "tedlh_lite_hhm.ffdata:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "tedlh_lite_hhm.ffindex:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "TEDLH_DOWNLOADDB",
+                        "tedlh",
+                        "1.2"
+                    ]
+                ],
+                "2": [
+                    [
+                        "TEDLH_DOWNLOADDB",
+                        "python",
+                        "3.13.16"
+                    ]
+                ],
+                "db": [
+                    [
+                        "tedlh_lite_a3m.ffdata:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "tedlh_lite_a3m.ffindex:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "tedlh_lite_cs219.ffdata:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "tedlh_lite_cs219.ffindex:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "tedlh_lite_hhm.ffdata:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "tedlh_lite_hhm.ffindex:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "TEDLH_DOWNLOADDB",
+                        "python",
+                        "3.13.16"
+                    ]
+                ],
+                "versions_tedlh": [
+                    [
+                        "TEDLH_DOWNLOADDB",
+                        "tedlh",
+                        "1.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-19T09:43:29.386919",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

@@ -22,6 +22,10 @@
 
 > Wojdyr M. GEMMI: A library for structural biology. Journal of Open Source Software. 2022;7(73):4200. doi: 10.21105/joss.04200.
 
+- [HH-suite3](https://doi.org/10.1186/s12859-019-3019-7)
+
+> Steinegger M, Meier M, Mirdita M, Vöhringer H, Haunsberger SJ, Söding J. HH-suite3 for fast remote homology detection and deep protein annotation. BMC Bioinformatics. 2019;20(1):473. doi: 10.1186/s12859-019-3019-7.
+
 - [MultiQC](https://pubmed.ncbi.nlm.nih.gov/27312411/)
 
 > Ewels P, Magnusson M, Lundin S, Käller M. MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics. 2016 Oct 1;32(19):3047-8. doi: 10.1093/bioinformatics/btw354. Epub 2016 Jun 16. PubMed PMID: 27312411; PubMed Central PMCID: PMC5039924.
@@ -31,6 +35,10 @@
 > Heinzinger M, Weissenow K, Sanchez JG, Henkel A, Mirdita M, Steinegger M, Rost B. Bilingual language model for protein sequence and structure. NAR Genom Bioinform. 2024;6(4):lqae150. doi: 10.1093/nargab/lqae150.
 
 ## Data resources
+
+- [TED-LH](https://doi.org/10.1093/bioinformatics/btag470)
+
+> Alvarez-Carreño C, Petrov AS, Waman VP, Sillitoe I, Orengo C. TEDLH: domain HMMs for sensitive detection of remote homologues. Bioinformatics. 2026;42(7):btag470. doi: 10.1093/bioinformatics/btag470. Data: doi: 10.6084/m9.figshare.28531754.
 
 - [UniProt](https://doi.org/10.1093/nar/gkae1010)
 
