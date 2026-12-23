@@ -4,5 +4,7 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  - click=8.5.0
-  - python=3.13.16
+  - conda-forge::click=8.5.1
+  - conda-forge::numpy=2.3.5
+  - conda-forge::pandas=2.3.3
+  - conda-forge::python=3.13.16

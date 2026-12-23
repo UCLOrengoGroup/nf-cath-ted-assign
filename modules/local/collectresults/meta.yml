@@ -1,5 +1,3 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
 name: "collectresults"
 description: write your description here
 keywords:
@@ -75,3 +73,27 @@ authors:
   - "@FernandoDuarteF"
 maintainers:
   - "@FernandoDuarteF"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/click_numpy_pandas_python:1fe9c829c15f9951
+      build_id: bd-1fe9c829c15f9951_1
+      scan_id: sc-02b8c64ead915b3e_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/click_numpy_pandas_python:f20eec0362779956
+      build_id: bd-f20eec0362779956_1
+      scan_id: sc-41d939e37d5ea340_1
+  singularity:
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/click_numpy_pandas_python:cb39845090d317dc
+      build_id: bd-cb39845090d317dc_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/cc/ccb56963fb1207ff5a1e0a06717d3c70e1502779af80a099e2013f47f7de52e8/data
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/click_numpy_pandas_python:182fe1d9206c66b0
+      build_id: bd-182fe1d9206c66b0_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b2/b2fd8e1c4aa55d0aea85a40db3c4e82613995ad7c1ab0fb624cfa576e659bdb2/data
+  conda:
+    linux/amd64:
+      lock_file: modules/local/collectresults/.conda-lock/linux_amd64-bd-1fe9c829c15f9951_1.txt
+    linux/arm64:
+      lock_file: modules/local/collectresults/.conda-lock/linux_arm64-bd-f20eec0362779956_1.txt

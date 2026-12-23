@@ -4,8 +4,8 @@ process FOLDSEEK_PROCESSRESULTS {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2f/2fbea5adf879d0edf5d4b72fa89fd2eddf57aae4226c8072981b464cd20acc27/data'
-        : 'community.wave.seqera.io/library/click_python:3bbb4a35e95bc96b'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b2/b2fd8e1c4aa55d0aea85a40db3c4e82613995ad7c1ab0fb624cfa576e659bdb2/data'
+        : 'community.wave.seqera.io/library/click_numpy_pandas_python:1fe9c829c15f9951'}"
 
     input:
     tuple val(meta), path(aln)

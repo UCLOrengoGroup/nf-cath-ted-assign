@@ -35,7 +35,7 @@
                     "foldseek": "10.941cd33"
                 },
                 "FOLDSEEK_PROCESSRESULTS": {
-                    "click": "8.5.0",
+                    "click": "8.5.1",
                     "python": "3.13.16"
                 },
                 "GETUNIPROT": {

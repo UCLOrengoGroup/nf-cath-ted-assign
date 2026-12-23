@@ -4,8 +4,8 @@ process COLLECTRESULTSFINAL {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/11/1139bd2a5ea970dad2b7e687125719f40aa777ab2cddee26d3caaa99ee1bb8d1/data'
-        : 'community.wave.seqera.io/library/numpy_pandas_python:be349ee17c22ccbd'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b2/b2fd8e1c4aa55d0aea85a40db3c4e82613995ad7c1ab0fb624cfa576e659bdb2/data'
+        : 'community.wave.seqera.io/library/click_numpy_pandas_python:1fe9c829c15f9951'}"
 
     input:
     tuple val(meta), path(consensus)
